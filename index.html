@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GDP · Personas — SLEP Del Pino (DEMO)</title><meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:'gobCL';font-weight:300;src:url('assets/fonts/gobCL_Light.otf') format('opentype')}
+@font-face{font-family:'gobCL';font-weight:400;src:url('assets/fonts/gobCL_Regular.otf') format('opentype')}
+@font-face{font-family:'gobCL';font-weight:700;src:url('assets/fonts/gobCL_Bold.otf') format('opentype')}
+@font-face{font-family:'gobCL';font-weight:900;src:url('assets/fonts/gobCL_Heavy.otf') format('opentype')}
+:root{--brand:#25306B;--brand-2:#0C4581;--on-brand:#fff;--tinta:#282828;--bg:#F5F6FA;--card:#fff;--border:#E1E4EE;--text:#282828;--muted:#5A6078;
+ --verde:#90D039;--rosa:#FF798A;--rojo:#FF3C4C;--azul:#1F84EC;--celeste:#3ABFF0;--amarillo:#F8D63C;
+ --ok:#1a7f37;--wa:#9a5b00;--er:#c0192a;--soft:#EEF0F8;--font:'gobCL',Verdana,Arial,sans-serif}
+:root[data-theme=dark]{--bg:#0F1221;--card:#171B30;--border:#2B3152;--text:#E8EAF4;--muted:#9AA1BF;--brand:#A9B4F5;--on-brand:#0F1221;--soft:#20264A;--ok:#6fd08a;--wa:#f0b85a;--er:#ff7b88}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 var(--font);background:var(--bg);color:var(--text)}
+.shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--card);border-right:1px solid var(--border);padding:14px 10px;position:sticky;top:0;height:100vh;overflow-y:auto}
+aside .logo{display:block;width:150px;margin:2px 8px 14px}
+.nav-h{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:12px 10px 4px}
+aside button.nv{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--text);font:inherit;padding:8px 10px;cursor:pointer;border-radius:8px;border-left:3px solid transparent}
+aside button.nv:hover{background:var(--soft)}aside button.nv.on{background:var(--soft);color:var(--brand);font-weight:700;border-left-color:var(--brand)}
+.mk{margin-left:auto;font-size:10px;background:var(--amarillo);color:var(--tinta);border-radius:99px;padding:0 6px}
+svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.top{display:flex;gap:12px;align-items:center;padding:10px 24px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.crumb{color:var(--muted);flex:1}.crumb a{color:var(--muted);cursor:pointer}.crumb a:hover{color:var(--brand);text-decoration:underline}.crumb b{color:var(--text)}
+.srch{position:relative}.srch input{width:260px;padding:7px 10px 7px 32px}.srch svg{position:absolute;left:9px;top:8px;width:16px;height:16px;color:var(--muted)}
+#res{position:absolute;right:0;top:38px;width:340px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px #0002;display:none;max-height:360px;overflow:auto}
+#res div{padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--border)}#res div:hover{background:var(--soft)}#res small{color:var(--muted)}
+.ibtn{background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 8px;cursor:pointer}
+.demo{background:#FFF7DC;color:#6d5300;padding:5px 24px;font-size:12px;display:flex;justify-content:space-between;gap:10px}
+:root[data-theme=dark] .demo{background:#2c2610;color:#f0d98a}
+main{padding:22px 24px 60px;max-width:1180px;width:100%}
+h1{font-size:22px;margin:0 0 4px;font-weight:700}.sub{color:var(--muted);margin:0 0 16px}
+h2{margin:0 0 10px;font-size:16px;font-weight:700}h3{margin:0 0 8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:var(--soft)}
+tr.fila{cursor:pointer}tr.fila:hover{background:var(--soft)}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;background:var(--soft);color:var(--brand);font-weight:700}
+.t-Titular{background:var(--verde);color:var(--tinta)}.t-Contrata{background:var(--celeste);color:var(--tinta)}.t-Honorarios{background:var(--amarillo);color:var(--tinta)}.t-Reemplazo{background:var(--rosa);color:var(--tinta)}
+.tag.mock{background:var(--amarillo);color:var(--tinta)}
+.ok{color:var(--ok)}.wa{color:var(--wa)}.er{color:var(--er)}.mu{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:1000px){.grid,.g4{grid-template-columns:1fr 1fr}.shell{grid-template-columns:64px 1fr}aside .logo,.nv span,.nav-h,.mk{display:none}}
+.card{overflow-x:auto}
+@media(max-width:700px){
+ .shell{display:block}
+ aside{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;width:100%;z-index:9;display:flex;flex-direction:row;overflow-x:auto;padding:4px 6px;border-right:0;border-top:1px solid var(--border)}
+ aside .logo,.nav-h{display:none}aside button.nv{flex:0 0 auto;width:auto;flex-direction:column;gap:2px;padding:6px 10px;font-size:10px;border-left:0;border-top:3px solid transparent;border-radius:6px}
+ aside button.nv.on{border-top-color:var(--brand)}.nv span{display:block}.mk{display:none}
+ .grid,.g4{grid-template-columns:1fr}main{padding:14px 12px 90px}.top{padding:8px 12px;flex-wrap:wrap}.crumb{flex-basis:100%;font-size:12px}.srch{flex:1}.srch input{width:100%}#res{width:calc(100vw - 24px);right:-60px}
+ .demo{padding:5px 12px;flex-direction:column}h1{font-size:19px}.node{flex:1 1 100%;max-width:none;min-width:0}.node:not(:last-child):after,.node:not(:last-child):before{display:none}.flow{gap:10px}
+ th,td{padding:6px 5px;font-size:13px}.kpi .n{font-size:24px}.hb .l{width:38%}.step div{min-width:70px;font-size:11px}}
+.kpi{background:var(--card);border:1px solid var(--border);border-left:5px solid var(--c,var(--azul));border-radius:12px;padding:14px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.kpi:hover{box-shadow:0 4px 14px #0001}.kpi .n{font-size:28px;font-weight:900;line-height:1;color:var(--brand)}.kpi small{color:var(--muted);display:block}
+.kpi svg{width:26px;height:26px;color:var(--c,var(--azul));fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-left:auto}
+.tl{border-left:2px solid var(--border);margin-left:6px;padding-left:16px}
+.ev{position:relative;margin-bottom:12px}.ev:before{content:"";position:absolute;left:-23px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--brand)}
+.kan{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.col{min-width:172px;flex:1;background:var(--soft);border-radius:10px;padding:8px}.col h4{margin:0 0 8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tarj{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:8px;font-size:13px}
+button,select,input,textarea{font:inherit;color:var(--text)}
+select,input,textarea{padding:6px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card);max-width:100%}
+button.s{font-size:12px;border:1px solid var(--border);background:var(--card);border-radius:8px;cursor:pointer;padding:2px 9px;margin:2px 2px 0 0}button.s:hover{background:var(--soft)}
+button.p{background:var(--brand);color:var(--on-brand);border:0;border-radius:8px;cursor:pointer;padding:7px 14px;font-weight:700}button.p:disabled{opacity:.4}
+a.v{color:var(--brand);cursor:pointer;text-decoration:underline;text-decoration-color:#25306B44;text-underline-offset:2px}a.v:hover{text-decoration-color:currentColor}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.frm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+details{margin-bottom:12px}summary{cursor:pointer;color:var(--brand);font-weight:700}
+.prev{background:var(--soft);border:1px dashed var(--border);border-radius:8px;padding:10px;white-space:pre-wrap}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}.seg button{border:0;background:var(--card);padding:5px 12px;cursor:pointer}.seg button.on{background:var(--brand);color:var(--on-brand);font-weight:700}
+.hb{display:flex;align-items:center;gap:10px;margin:6px 0}.hb .l{width:46%;min-width:120px}.hb .b{flex:1}.hb .b i{display:block;height:14px;border-radius:4px}.hb .v{width:34px;text-align:right;font-weight:700}
+.hb.cl{cursor:pointer}.hb.cl:hover .l{text-decoration:underline}
+.step{display:flex;gap:0;margin:4px 0 2px;flex-wrap:wrap}.step div{flex:1;min-width:90px;text-align:center;padding:7px 4px 7px 14px;background:var(--soft);color:var(--muted);font-size:12px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);cursor:pointer}
+.step div.ok{background:var(--verde);color:var(--tinta)}.step div.now{background:var(--brand);color:var(--on-brand);font-weight:700}
+.lane{margin-bottom:18px}.lane>h3{margin-bottom:10px}
+.flow{display:flex;gap:30px;flex-wrap:wrap}
+.node{position:relative;flex:1;min-width:170px;max-width:220px;background:var(--card);border:1px solid var(--border);border-top:5px solid var(--c,var(--azul));border-radius:10px;padding:10px 12px;cursor:pointer}
+.node:hover{box-shadow:0 4px 14px #0002}.node b{display:block}.node .n{font-size:22px;font-weight:900;color:var(--brand)}.node small{color:var(--muted)}
+.node:not(:last-child):after{content:"";position:absolute;right:-24px;top:50%;width:18px;height:2px;background:var(--muted)}
+.node:not(:last-child):before{content:"";position:absolute;right:-26px;top:calc(50% - 4px);border-left:8px solid var(--muted);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 14px}.chain span.a{color:var(--muted)}
+.chip{border:1px solid var(--border);background:var(--card);border-radius:99px;padding:3px 12px;cursor:pointer;font-size:13px}.chip:hover{background:var(--soft)}.chip b{color:var(--brand)}
+.alert{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}.alert:hover{background:var(--soft)}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+.pub .shell{display:block}.pub aside,.pub .top,.pub .demo{display:none}.pub main{max-width:820px;margin:0 auto;padding:0 16px 40px}
+.pbar{background:#282828;color:#fff;padding:6px 16px;font-size:12px;display:flex;justify-content:space-between;gap:10px}.pbar a{color:#fff;cursor:pointer;text-decoration:underline}
+.phead{background:var(--card);border-bottom:4px solid var(--brand);padding:14px 16px;margin:0 -16px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.phead img{height:46px}
+.pstep{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.pstep span{flex:1;min-width:110px;padding:6px 10px;border-radius:8px;background:var(--soft);color:var(--muted);font-size:12px;text-align:center}.pstep span.now{background:var(--brand);color:var(--on-brand);font-weight:700}.pstep span.ok{background:var(--verde);color:var(--tinta)}
+.fld{display:flex;flex-direction:column;gap:3px;margin-bottom:12px}.fld label{font-weight:700;font-size:13px}.fld input{width:100%}
+.fup{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}.fup b{flex:1;min-width:160px}
+.perr{background:#ffe9eb;color:#8a0f1c;border:1px solid #ffc1c8;border-radius:8px;padding:8px 12px;margin-bottom:12px}
+:root[data-theme=dark] .perr{background:#3a1519;color:#ffb3bb;border-color:#6b2730}
+#acceso{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;place-items:center;padding:16px}
+#acceso form{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--brand);border-radius:14px;padding:26px;width:340px;max-width:100%;text-align:center}
+#acceso img{width:170px;margin-bottom:10px}#acceso input{width:100%;margin-bottom:12px;text-align:center}#acceso .p{width:100%}
+.tag.demo-t{background:var(--amarillo);color:var(--tinta)}
+.carp{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.carp .card{cursor:pointer;margin:0}.carp .card:hover{box-shadow:0 4px 14px #0002}.carp svg{width:30px;height:30px;color:var(--amarillo)}
+.arch{display:flex;gap:6px;align-items:center;font-size:12px;margin:2px 0}
+.sube{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:8px;padding:2px 9px;cursor:pointer;margin:2px 2px 0 0}.sube:hover{background:var(--soft)}
+.cod{font-size:28px;font-weight:900;color:var(--brand);letter-spacing:.06em}
+</style></head><body>
+<div class="shell"><aside id="nav"></aside>
+<div><div class="demo"><b>DEMO</b><span><a class="v" onclick="reset()">Restablecer datos</a> · <a class="v" onclick="salir()">Salir</a></span></div>
+<div class="top"><div class="crumb" id="crumb"></div><div class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><input id="q" placeholder="Buscar persona, proceso o módulo…" oninput="buscar(this.value)" onblur="setTimeout(()=>document.getElementById('res').style.display='none',200)" autocomplete="off"><div id="res"></div></div><button class="ibtn" onclick="tema()" title="Tema claro/oscuro">◐</button></div>
+<main id="app"></main></div></div>
+<div id="acceso"><form onsubmit="entrar(event)"><img src="assets/logo.png" alt="SLEP Del Pino"><div><span class="tag demo-t">DEMO</span></div><h2 style="margin-top:10px">Gestión de Personas</h2><input id="usuario" placeholder="Usuario" value="Demo" required maxlength="40" autocomplete="off"><button class="p">Ingresar</button><p style="margin:14px 0 0"><a class="v" onclick="go('portal')">Portal de postulación</a></p></form></div>
+<script>
+const IC={folder:'<path d="M3 6h6l2 2h10v11H3z"/>',home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.2 4.5 2 4.5 4.8"/>',funnel:'<path d="M3 4h18l-7 8.5V20l-4-2v-5.5z"/>',clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',build:'<path d="M4 21V5l8-2v18M12 9h8v12M4 21h16M7 9h2M7 13h2M7 17h2M15 13h2M15 17h2"/>',file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',award:'<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-3 5 3-1.5-7.5"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',map:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6 8.2l4.5 7.6M18 8.2l-4.5 7.6"/>',alert:'<path d="M12 3 2 20h20zM12 10v4M12 17.5v.1"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',dl:'<path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24">${IC[n]}</svg>`;
+const DOCS=["CV","Título","Inhabilidad menores","Inhabilidad maltrato","Cédula (ambos lados)","Antecedentes","Nacimiento"];
+const VENCE=[2,3,5];
+const ETAPAS={adp:["Convocatoria","Postulaciones","Admisibilidad","Evaluación","Entrevistas","Nómina","Nombramiento"],ep:["Recepción CV","Preselección","Entrevista","Referencias","Oferta","Contratado"],otro:["Recepción","Entrevista","Contratado"]};
+const TIPON={adp:"ADP",ep:"Empleos Públicos",otro:"Reemplazo / directo"};
+const CALIDADES=["Postulante","Titular","Contrata","Honorarios","Reemplazo"];
+const TRAMOS=["Acceso","Inicial","Temprano","Avanzado","Experto I","Experto II"];
+const TTIPOS=["Documento","Reunión","Capacitación","Acceso / Sistemas","Firma"];
+const ROLES=["GDP","Jefatura","TI","Funcionario"];
+const SER=["var(--azul)","var(--rojo)","var(--verde)","var(--amarillo)","var(--celeste)","var(--rosa)"];
+const HOY=new Date().toISOString().slice(0,10);
+const addD=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const dif=(a,b)=>Math.round((new Date(a+"T12:00:00")-new Date(b+"T12:00:00"))/864e5);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="gdp_proto_v3";let S,V="inicio",ARG=null;
+
+function mkDocs(ok,ven){const o={};DOCS.forEach((d,i)=>{o[d]={ok:ok[i]?1:0,vence:ok[i]&&VENCE.includes(i)&&ven[VENCE.indexOf(i)]!=null?addD(HOY,ven[VENCE.indexOf(i)]):null}});return o}
+function seed(){return{
+ estab:[{rbd:"00000",nombre:"Administración Central",comuna:"—"},{rbd:"90001",nombre:"Escuela Ejemplo A",comuna:"La Pintana"},{rbd:"90002",nombre:"Liceo Ejemplo B",comuna:"El Bosque"},{rbd:"90003",nombre:"Jardín Ejemplo C",comuna:"San Bernardo"}],
+ personas:[
+ {id:1,rut:"11.111.111-1",nombre:"Camila Rojas",email:"camila@ejemplo.cl",cargo:"Analista de Personas",calidad:"Contrata",rbd:"00000",horas:44,desde:"2025-03-01",tramo:"",docs:mkDocs([1,1,1,1,1,1,1],[40,40,200]),eval:[],ev:[[addD(HOY,-600),"Ingreso","Contratada vía Empleos Públicos","GDP"]]},
+ {id:2,rut:"22.222.222-2",nombre:"Pedro Soto",email:"pedro@ejemplo.cl",cargo:"Encargado de Remuneraciones",calidad:"Titular",rbd:"00000",horas:44,desde:"2022-08-15",tramo:"",docs:mkDocs([1,1,1,1,1,1,1],[-5,15,25]),eval:[{anio:2025,puntaje:3.4,nivel:"Competente"}],ev:[[addD(HOY,-700),"Ingreso","Contratado vía Empleos Públicos","GDP"]]},
+ {id:3,rut:"33.333.333-3",nombre:"Lucía Fuentes",email:"lucia@ejemplo.cl",cargo:"Profesional de Apoyo",calidad:"Postulante",rbd:"00000",horas:0,desde:"",tramo:"",docs:mkDocs([1,0,0,0,1,0,0],[]),eval:[],ev:[[addD(HOY,-20),"Postulación","CV recibido por correo","GDP"]]},
+ {id:4,rut:"44.444.444-4",nombre:"Marta Díaz",email:"marta@ejemplo.cl",cargo:"Docente de Matemática",calidad:"Titular",rbd:"90001",horas:38,desde:"2015-03-01",tramo:"Avanzado",docs:mkDocs([1,1,1,1,1,1,1],[120,120,300]),eval:[{anio:2023,puntaje:3.6,nivel:"Competente"},{anio:2025,puntaje:3.8,nivel:"Destacado"}],ev:[]},
+ {id:5,rut:"55.555.555-5",nombre:"Jorge Pino",email:"jorge@ejemplo.cl",cargo:"Docente de Lenguaje",calidad:"Contrata",rbd:"90002",horas:30,desde:"2024-03-01",tramo:"Inicial",docs:mkDocs([1,1,1,1,1,1,1],[10,10,60]),eval:[],ev:[]},
+ {id:6,rut:"66.666.666-6",nombre:"Sofía Vera",email:"sofia@ejemplo.cl",cargo:"Educadora de Párvulos",calidad:"Reemplazo",rbd:"90003",horas:44,desde:addD(HOY,-30),tramo:"",docs:mkDocs([1,1,1,0,1,1,1],[80,null,90]),eval:[],ev:[]},
+ {id:7,rut:"77.777.777-7",nombre:"Andrés Mora",email:"andres@ejemplo.cl",cargo:"Asistente de la Educación",calidad:"Honorarios",rbd:"90001",horas:22,desde:"2026-03-01",tramo:"",docs:mkDocs([1,1,1,1,1,1,1],[-20,150,150]),eval:[],ev:[]}],
+ procesos:[{cod:"PRO-001",tipo:"ep",cargo:"Analista de Personas",rbd:"00000",resp:"Ana (GDP)",post:[{pid:3,et:1,desde:addD(HOY,-20)}]},{cod:"PRO-002",tipo:"adp",cargo:"Director/a de Área (ficticio)",rbd:"00000",resp:"GDP",post:[]}],
+ plantillas:[
+ {id:1,nombre:"Profesional administración central",cargo:"Analista de Personas",tareas:[{n:"Firmar contrato",tipo:"Firma",rol:"GDP",dia:0},{n:"Entregar documentos de ingreso completos",tipo:"Documento",rol:"Funcionario",dia:0},{n:"Crear correo institucional y accesos",tipo:"Acceso / Sistemas",rol:"TI",dia:1},{n:"Reunión de bienvenida con jefatura",tipo:"Reunión",rol:"Jefatura",dia:2},{n:"Capacitación inicial (DS N° 44, Academia)",tipo:"Capacitación",rol:"Funcionario",dia:14}]},
+ {id:2,nombre:"Docente",cargo:"Docente",tareas:[{n:"Firmar contrato",tipo:"Firma",rol:"GDP",dia:0},{n:"Entregar documentos de ingreso completos",tipo:"Documento",rol:"Funcionario",dia:0},{n:"Presentación con el equipo directivo",tipo:"Reunión",rol:"Jefatura",dia:1}]}],
+ ingresos:[],ev_com:[]}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.personas)return x}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function reset(){if(confirm("¿Volver a los datos de ejemplo? Se pierde lo que hayas agregado.")){localStorage.removeItem(KEY);S=seed();if(DB)tx("readwrite",o=>o.clear()).then(leerArchivos).then(render);go("inicio")}}
+function tema(){const d=document.documentElement;const n=d.dataset.theme=="dark"?"":"dark";if(n)d.dataset.theme=n;else delete d.dataset.theme;try{localStorage.setItem("gdp_tema",n)}catch(e){}}
+try{if(localStorage.getItem("gdp_tema")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}
+S=load();
+
+const P=id=>S.personas.find(p=>p.id==id),EST=r=>(S.estab.find(e=>e.rbd==r)||{nombre:r}).nombre;
+const nDocs=p=>Object.values(p.docs).filter(d=>d.ok).length;
+const faltan=p=>DOCS.filter(d=>!p.docs[d].ok);
+const estVence=v=>!v?"":(dif(v,HOY)<0?"vencido":dif(v,HOY)<=30?"por vencer":"vigente");
+const clsVence=e=>e=="vencido"?"er":e=="por vencer"?"wa":"ok";
+const usuario=()=>{try{return sessionStorage.getItem("gdp_user")||""}catch(e){return ""}};
+const evento=(p,tipo,desc)=>p.ev.unshift([HOY,tipo,desc,usuario()||"Demo"]);
+function entrar(e){e.preventDefault();try{sessionStorage.setItem("gdp_user",document.getElementById("usuario").value.trim()||"Demo")}catch(x){}go("inicio")}
+function salir(){try{sessionStorage.removeItem("gdp_user")}catch(x){}go("inicio")}
+const opt=(arr,sel,f)=>arr.map(x=>{const v=f?f(x)[0]:x,l=f?f(x)[1]:x;return `<option value="${esc(v)}" ${v==sel?"selected":""}>${esc(l)}</option>`}).join("");
+const estOpts=sel=>opt(S.estab,sel,e=>[e.rbd,e.nombre]);
+/* enlaces: todo lo que nombra otra cosa se puede tocar */
+const L=(v,a,t)=>`<a class="v" onclick="event.stopPropagation();go('${v}',${a==null?"null":JSON.stringify(a)})">${t}</a>`;
+const LP=id=>L("ficha",id,esc(P(id).nombre));
+const LEST=r=>`<a class="v" onclick="event.stopPropagation();goDot('${r}','')">${esc(EST(r))}</a>`;
+const TAG=c=>`<a class="tag t-${c}" style="cursor:pointer" onclick="event.stopPropagation();goDot('','${c}')">${c}</a>`;
+const vigentes=()=>S.personas.filter(p=>p.calidad!="Postulante");
+const vencidosDe=p=>DOCS.filter(d=>p.docs[d].ok&&p.docs[d].vence&&["vencido","por vencer"].includes(estVence(p.docs[d].vence)));
+
+/* ---------- archivos (IndexedDB del navegador) ---------- */
+const SUB=["Selección","Contrato y anexos","Capacitaciones","Otros"];
+let FILES=[],DB=null;
+const abrirDB=()=>new Promise((ok,no)=>{const q=indexedDB.open("gdp_archivos",1);q.onupgradeneeded=()=>q.result.createObjectStore("f",{keyPath:"id",autoIncrement:true});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const tx=(modo,fn)=>new Promise((ok,no)=>{const t=DB.transaction("f",modo),q=fn(t.objectStore("f"));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)});
+async function leerArchivos(){if(DB)FILES=await tx("readonly",o=>o.getAll())}
+async function guardarArchivo(pid,carpeta,file){if(!DB){alert("Este navegador no permite guardar archivos.");return false}if(file.size>5e6){alert("Máximo 5 MB por archivo.");return false}
+ await tx("readwrite",o=>o.add({pid,carpeta,nombre:file.name,fecha:HOY,blob:file}));await leerArchivos();return true}
+async function subir(pid,carpeta,inp){const f=inp.files[0];inp.value="";if(!f||!await guardarArchivo(pid,carpeta,f))return;const p=P(pid);if(p.docs[carpeta])p.docs[carpeta].ok=1;evento(p,"Documento",carpeta+": archivo «"+f.name+"» subido");save();render()}
+async function borrarArchivo(id){const f=FILES.find(x=>x.id==id);if(!f||!confirm("¿Eliminar «"+f.nombre+"»?"))return;await tx("readwrite",o=>o.delete(id));await leerArchivos();evento(P(f.pid),"Documento",f.carpeta+": archivo «"+f.nombre+"» eliminado");save();render()}
+function bajarArchivo(id){const f=FILES.find(x=>x.id==id),a=document.createElement("a");a.href=URL.createObjectURL(f.blob);a.download=f.nombre;a.click()}
+const archivos=(pid,c)=>FILES.filter(f=>f.pid==pid&&f.carpeta==c).map(f=>`<div class="arch"><a class="v" onclick="bajarArchivo(${f.id})">${esc(f.nombre)}</a><small class="mu">${f.fecha}</small><button class="s" title="Eliminar" onclick="borrarArchivo(${f.id})">✕</button></div>`).join("");
+const sube=(pid,c)=>`<label class="sube">Subir archivo<input type="file" hidden onchange="subir(${pid},'${c}',this)"></label>`;
+function carpetaHtml(p){return `<div class="card"><h3>Carpeta · documentos de ingreso (${nDocs(p)}/7)</h3><div class="bar"><i style="width:${nDocs(p)/7*100}%"></i></div><table>${DOCS.map((d,i)=>{const x=p.docs[d],ev=x.ok&&x.vence?estVence(x.vence):"";return `<tr><td>${d}${archivos(p.id,d)}</td><td class="${x.ok?"ok":"er"}">${x.ok?"Recibido":"Falta"}</td><td>${VENCE.includes(i)&&x.ok?`<input type="date" value="${x.vence||""}" onchange="setVence(${p.id},${i},this.value)" title="Vence"> <span class="${clsVence(ev)}">${ev}</span>`:""}</td><td>${sube(p.id,d)}<button class="s" onclick="toggleDoc(${p.id},${i})">${x.ok?"Marcar falta":"Marcar recibido"}</button></td></tr>`}).join("")}</table>
+ ${SUB.map(c=>`<h3 style="margin-top:14px">${c}</h3>${archivos(p.id,c)}${sube(p.id,c)}`).join("")}</div>`}
+function carpetas(){if(ARG&&P(ARG))return `<h1>Carpeta de ${esc(P(ARG).nombre)}</h1><p class="sub">${L("carpetas",null,"← Todas las carpetas")} · ${L("ficha",ARG,"Ver ficha")}</p>${carpetaHtml(P(ARG))}`;
+ return `<h1>Carpetas</h1><p class="sub">Una carpeta por persona; la acompaña desde que postula.</p><div class="carp">${S.personas.map(p=>`<div class="card" onclick="go('carpetas',${p.id})">${ic("folder")}<br><b>${esc(p.nombre)}</b><br><small class="mu">${p.calidad} · ${nDocs(p)}/7 documentos · ${FILES.filter(f=>f.pid==p.id).length} archivos</small></div>`).join("")}</div>`}
+
+/* ---------- navegación ---------- */
+const MENU=[["inicio","Inicio","home"],["mapa","Mapa del proceso","map"],["_","Gestión"],["personas","Personas","users"],["seleccion","Selección","funnel"],["onboarding","Onboarding","clip"],["estadisticas","Estadísticas","chart"],["_","Módulos ampliados"],["dotacion","Dotación y vínculos","build"],["carpetas","Carpetas","folder"],["documentos","Documentos y vencimientos","file"],["desempeno","Desempeño y Tramo CDC","award"],["comunicaciones","Comunicaciones","mail"],["portal","Portal de postulación","globe"]];
+const NOMBRE=Object.fromEntries(MENU.filter(m=>m[0]!="_").map(m=>[m[0],m[1]]));
+function go(v,a){V=v;ARG=a==null?null:a;const h="#/"+v+(ARG!=null?"/"+ARG:"");if(location.hash!=h)history.pushState(null,"",h);render();window.scrollTo(0,0)}
+function fromHash(){const m=location.hash.match(/^#\/(\w+)(?:\/(\d+))?/);V=m&&VIEWS[m[1]]?m[1]:"inicio";ARG=m&&m[2]?+m[2]:null;render()}
+window.addEventListener("popstate",fromHash);
+function render(){
+ document.body.classList.toggle("pub",V=="portal");
+ document.getElementById("acceso").style.display=V!="portal"&&!usuario()?"grid":"none";
+ document.getElementById("nav").innerHTML=`<img class="logo" src="assets/${document.documentElement.dataset.theme=="dark"?"logo-blanco":"logo"}.png" alt="SLEP Del Pino"><div class="nav-h" style="padding-top:0">GDP · Personas</div>`+MENU.map(m=>m[0]=="_"?`<div class="nav-h">${m[1]}</div>`:`<button class="nv ${m[0]==V||(V=="ficha"&&m[0]=="personas")?"on":""}" onclick="go('${m[0]}')">${ic(m[2])}<span>${m[1]}</span>${m[3]?'<i class="mk">mock</i>':""}</button>`).join("");
+ const base=V=="ficha"?"personas":V;let cr=`<a onclick="go('inicio')">Inicio</a>`;
+ if(V=="ficha"){cr+=` / <a onclick="go('personas')">Personas</a> / <b>${P(ARG)?esc(P(ARG).nombre):"—"}</b>`}else if(V!="inicio"){cr+=` / <b>${NOMBRE[V]}</b>`}
+ document.getElementById("crumb").innerHTML=cr+` &nbsp;<a onclick="history.back()" title="Volver">↩ volver</a>`;
+ document.getElementById("app").innerHTML=VIEWS[V]();
+}
+function buscar(t){const r=document.getElementById("res");t=t.trim().toLowerCase();if(!t){r.style.display="none";return}
+ const it=[];S.personas.forEach(p=>{if((p.nombre+p.rut+p.cargo).toLowerCase().includes(t))it.push(["ficha",p.id,p.nombre,p.cargo+" · "+p.calidad])});
+ S.procesos.forEach(p=>{if((p.cod+p.cargo).toLowerCase().includes(t))it.push(["seleccion",null,p.cod+" · "+p.cargo,"Proceso de selección"])});
+ MENU.forEach(m=>{if(m[0]!="_"&&m[1].toLowerCase().includes(t))it.push([m[0],null,m[1],"Módulo"])});
+ r.innerHTML=it.slice(0,8).map(x=>`<div onmousedown="go('${x[0]}',${x[1]});document.getElementById('q').value='';document.getElementById('res').style.display='none'"><b>${esc(x[2])}</b><br><small>${esc(x[3])}</small></div>`).join("")||"<div><small>Sin resultados</small></div>";r.style.display="block"}
+
+/* ---------- INICIO ---------- */
+function atencion(){const a=[];
+ vigentes().forEach(p=>vencidosDe(p).forEach(d=>{const e=estVence(p.docs[d].vence);a.push({c:e=="vencido"?"var(--rojo)":"var(--amarillo)",t:`${esc(p.nombre)}: ${d} ${e}`,v:"ficha",a:p.id,o:e=="vencido"?0:1})}));
+ S.ingresos.forEach(i=>i.tareas.forEach(t=>{if(!t.hecha&&t.vence<HOY)a.push({c:"var(--rojo)",t:`${esc(P(i.pid).nombre)}: tarea atrasada «${esc(t.n)}»`,v:"ficha",a:i.pid,o:0})}));
+ S.procesos.forEach(pr=>pr.post.forEach(x=>{if(dif(HOY,x.desde)>14&&x.et<ETAPAS[pr.tipo].length-1)a.push({c:"var(--celeste)",t:`${esc(P(x.pid).nombre)} lleva ${dif(HOY,x.desde)} días en ${pr.cod}`,v:"seleccion",a:null,o:2})}));
+ S.procesos.forEach(pr=>pr.post.forEach(x=>{if(x.fuente=="Portal"&&dif(HOY,x.desde)<=3&&x.et==0)a.push({c:"var(--verde)",t:`Nueva postulación por el portal: ${esc(P(x.pid).nombre)} a ${pr.cod}`,v:"ficha",a:x.pid,o:1})}));
+ vigentes().forEach(p=>{if(faltan(p).length&&p.calidad!="Reemplazo")a.push({c:"var(--rosa)",t:`${esc(p.nombre)}: faltan ${faltan(p).length} documentos`,v:"ficha",a:p.id,o:3})});
+ return a.sort((x,y)=>x.o-y.o)}
+function inicio(){const dv=vigentes().reduce((a,p)=>a+vencidosDe(p).length,0),tv=S.ingresos.reduce((a,i)=>a+i.tareas.filter(t=>!t.hecha&&t.vence<HOY).length,0),post=S.procesos.reduce((a,p)=>a+p.post.length,0);
+ const kp=(c,ico,n,t,sub,v)=>`<div class="kpi" style="--c:${c}" onclick="go('${v}')"><div><div class="n">${n}</div>${t}<small>${sub}</small></div><svg viewBox="0 0 24 24">${IC[ico]}</svg></div>`;
+ const at=atencion();
+ return `<h1>Inicio</h1><p class="sub">Resumen de personas, procesos y lo que necesita atención. Toca cualquier número o nombre para ir al detalle.</p>
+ <div class="g4">${kp("var(--azul)","users",vigentes().length,"Personas vinculadas","ver dotación","dotacion")}${kp("var(--verde)","funnel",S.procesos.length,"Procesos de selección",post+" postulaciones activas","seleccion")}${kp("var(--amarillo)","file",dv,"Documentos vencidos o por vencer","ver vencimientos","documentos")}${kp("var(--rojo)","clip",tv,"Tareas de onboarding atrasadas","ver onboarding","onboarding")}</div>
+ <div class="grid"><div class="card"><h2>Requiere atención</h2>${at.length?at.slice(0,8).map(x=>`<div class="alert" onclick="go('${x.v}',${x.a})"><span class="dot" style="background:${x.c}"></span><span>${x.t}</span></div>`).join(""):'<span class="mu">Nada pendiente.</span>'}</div>
+ <div class="card"><h2>Módulos</h2><table>${MENU.filter(m=>m[0]!="_"&&m[0]!="inicio").map(m=>`<tr class="fila" onclick="go('${m[0]}')"><td style="width:30px">${ic(m[2])}</td><td><b>${m[1]}</b> ${m[3]?'<span class="tag mock">mockup</span>':""}</td></tr>`).join("")}</table></div></div>`}
+
+/* ---------- MAPA DEL PROCESO ---------- */
+function mapa(){const enIng=S.ingresos.filter(i=>i.tareas.some(t=>!t.hecha)).length,post=S.procesos.reduce((a,p)=>a+p.post.length,0);
+ const nd=(c,v,t,n,s,r)=>`<div class="node" style="--c:${c}" onclick="${v}"><small>${r}</small><b>${t}</b><span class="n">${n}</span> <small>${s}</small></div>`;
+ return `<h1>Mapa del proceso</h1><p class="sub">Cómo recorre una persona la plataforma, de la necesidad de un cargo hasta su vida laboral. Cada recuadro es un enlace y muestra cuántos casos hay hoy.</p>
+ <div class="card lane"><h3>1 · Selección</h3><div class="flow">
+ ${nd("var(--azul)","go('seleccion')","Se abre un proceso",S.procesos.length,"procesos","GDP / jefatura")}
+ ${nd("var(--azul)","go('seleccion')","Llegan postulantes",post,"en proceso","GDP")}
+ ${nd("var(--azul)","go('seleccion')","Avanzan por etapas","→","según el tipo","GDP")}
+ ${nd("var(--azul)","go('seleccion')","Contratación",S.personas.filter(p=>p.ev.some(e=>e[1]=="Contratación")).length,"contratados aquí","GDP")}</div></div>
+ <div class="card lane"><h3>2 · Ingreso</h3><div class="flow">
+ ${nd("var(--verde)","go('dotacion')","Se crea el vínculo",vigentes().length,"personas vigentes","GDP")}
+ ${nd("var(--verde)","go('documentos')","Documentos al día",S.personas.filter(p=>nDocs(p)==7).length+"/"+S.personas.length,"completos","Funcionario / GDP")}
+ ${nd("var(--verde)","go('onboarding')","Onboarding",enIng,"en curso","GDP · Jefatura · TI")}
+ ${nd("var(--verde)","go('personas')","Persona activa",vigentes().length,"con ficha 360","—")}</div></div>
+ <div class="card lane"><h3>3 · Vida laboral</h3><div class="flow">
+ ${nd("var(--amarillo)","go('documentos')","Vencimientos",vigentes().reduce((a,p)=>a+vencidosDe(p).length,0),"por atender","GDP")}
+ ${nd("var(--amarillo)","go('desempeno')","Desempeño y Tramo CDC",S.personas.reduce((a,p)=>a+p.eval.length,0),"evaluaciones","Jefatura / GDP")}
+ ${nd("var(--amarillo)","go('comunicaciones')","Comunicaciones",S.ev_com.length,"envíos","GDP")}
+ ${nd("var(--amarillo)","go('dotacion')","Término de vínculo","—","vínculos cerrados","GDP")}</div></div>
+ <div class="card"><h2>Etapas según el tipo de proceso</h2><p class="mu" style="margin-top:0">Los números son postulantes hoy en cada etapa.</p>
+ ${Object.keys(ETAPAS).map(t=>`<h3>${TIPON[t]}</h3><div class="chain">${ETAPAS[t].map((e,k)=>{const n=S.procesos.filter(p=>p.tipo==t).reduce((a,p)=>a+p.post.filter(x=>x.et==k).length,0);return `${k?'<span class="a">→</span>':""}<span class="chip" onclick="go('seleccion')">${e} <b>${n||""}</b></span>`}).join("")}</div>`).join("")}</div>
+ <div class="card"><h2>Quién interviene</h2><table><tr><th>Rol</th><th>Qué hace en el proceso</th><th>Tareas de onboarding</th></tr>
+ ${[["GDP","Abre procesos, mueve postulantes, contrata, revisa documentos","Contrato, documentos, comunicaciones"],["Jefatura","Entrevista y evalúa, recibe a la persona","Bienvenida, presentación al equipo"],["TI","Crea correo y accesos","Accesos y sistemas"],["Funcionario","Entrega sus documentos y capacitaciones","Documentos, capacitación inicial"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div>`}
+
+/* ---------- PERSONAS ---------- */
+function personas(){return `<h1>Personas</h1><p class="sub">Todas las fichas, con postulantes y personal vigente.</p><div class="card">
+ <details><summary>＋ Nueva persona</summary><form class="frm" onsubmit="nuevaPersona(event)"><input name="nombre" placeholder="Nombre" required><input name="rut" placeholder="RUT" required><input name="email" placeholder="Correo" type="email"><input name="cargo" placeholder="Cargo"><select name="calidad">${opt(CALIDADES,"Postulante")}</select><select name="rbd">${estOpts("00000")}</select><button class="p">Crear</button></form></details>
+ <table><tr><th>Nombre</th><th>RUT</th><th>Cargo</th><th>Calidad</th><th>Establecimiento</th><th>Docs</th></tr>${S.personas.map(p=>`<tr class="fila" onclick="go('ficha',${p.id})"><td><b>${esc(p.nombre)}</b></td><td>${esc(p.rut)}</td><td>${esc(p.cargo)}</td><td>${TAG(p.calidad)}</td><td>${LEST(p.rbd)}</td><td class="${nDocs(p)==7?"ok":"wa"}">${nDocs(p)}/7</td></tr>`).join("")}</table></div>`}
+function nuevaPersona(e){e.preventDefault();const f=e.target,id=Math.max(0,...S.personas.map(p=>p.id))+1;
+ const p={id,rut:f.rut.value,nombre:f.nombre.value,email:f.email.value,cargo:f.cargo.value,calidad:f.calidad.value,rbd:f.rbd.value,horas:0,desde:f.calidad.value=="Postulante"?"":HOY,tramo:"",docs:mkDocs([0,0,0,0,0,0,0],[]),eval:[],ev:[]};
+ evento(p,"Alta","Persona creada en la plataforma");S.personas.push(p);save();go("ficha",id)}
+function journey(p){const ing=S.ingresos.find(i=>i.pid==p.id),pr=S.procesos.find(x=>x.post.some(q=>q.pid==p.id));let st=[];
+ if(p.calidad=="Postulante"){const x=pr&&pr.post.find(q=>q.pid==p.id);st=[["Postulación",pr?"ok":"now","seleccion"],["Selección"+(x?": "+ETAPAS[pr.tipo][x.et]:""),pr?"now":"todo","seleccion"],["Contratación","todo","seleccion"],["Documentos","todo","documentos"],["Onboarding","todo","onboarding"],["Vigente","todo","dotacion"]]}
+ else{const od=ing&&ing.tareas.every(t=>t.hecha);st=[["Contratado","ok","seleccion"],["Documentos "+nDocs(p)+"/7",nDocs(p)==7?"ok":"now","documentos"],["Onboarding"+(ing?"":" (sin plantilla)"),ing?(od?"ok":"now"):"todo","onboarding"],["Vigente",nDocs(p)==7&&(!ing||od)?"now":"todo","dotacion"]]}
+ return `<div class="step">${st.map(s=>`<div class="${s[1]}" onclick="go('${s[2]}')">${s[0]}</div>`).join("")}</div>`}
+function ficha(){const p=P(ARG);if(!p)return personas();const ing=S.ingresos.find(i=>i.pid==p.id);
+ return `<div class="card"><h2 style="font-size:20px">${esc(p.nombre)} ${TAG(p.calidad)}</h2><div class="mu">${esc(p.rut)} · ${esc(p.email)||"sin correo"} · ${esc(p.cargo)||"sin cargo"} · ${LEST(p.rbd)}</div>${journey(p)}</div>
+ <div class="grid"><div>
+ <div class="card"><h3>Vínculo</h3><div class="frm" style="margin-top:0"><input id="v-cargo" value="${esc(p.cargo)}" placeholder="Cargo"><select id="v-cal">${opt(CALIDADES,p.calidad)}</select><select id="v-rbd">${estOpts(p.rbd)}</select><input id="v-h" type="number" value="${p.horas}" style="width:72px" title="Horas"><button class="s" onclick="guardaVinculo(${p.id})">Guardar</button></div><small class="mu">Desde ${p.desde||"—"} · horas semanales</small></div>
+ ${carpetaHtml(p)}
+ ${ing?`<div class="card"><h3>Onboarding</h3>${progresoIngreso(ing)}</div>`:""}
+ </div><div>
+ <div class="card"><h3>Desempeño</h3>${p.tramo?`Tramo CDC: <b>${p.tramo}</b><br>`:""}${p.eval.length?p.eval.map(e=>`${e.anio}: ${e.puntaje} (${esc(e.nivel)})`).join("<br>"):'<span class="mu">Sin evaluaciones registradas.</span>'} <div style="margin-top:6px">${L("desempeno",null,"Ir a Desempeño →")}</div></div>
+ <div class="card"><h3>Línea de tiempo</h3><form onsubmit="addEv(event,${p.id})" class="frm" style="margin:0 0 12px"><input name="t" placeholder="Agregar nota al historial" style="flex:1" required><button class="p">Agregar</button></form><div class="tl">${p.ev.length?p.ev.map(e=>`<div class="ev"><b>${esc(e[1])}</b> — ${esc(e[2])}<br><small class="mu">${e[0]} · ${esc(e[3])}</small></div>`).join(""):'<span class="mu">Sin eventos.</span>'}</div><small class="mu">Solo se agrega; no se edita ni borra.</small></div></div></div>`}
+function guardaVinculo(id){const p=P(id),c=document.getElementById("v-cargo").value,k=document.getElementById("v-cal").value,r=document.getElementById("v-rbd").value,h=+document.getElementById("v-h").value||0;
+ const cm=[];if(c!=p.cargo)cm.push("cargo: "+c);if(k!=p.calidad)cm.push("calidad: "+k);if(r!=p.rbd)cm.push("establecimiento: "+EST(r));if(h!=p.horas)cm.push("horas: "+h);
+ p.cargo=c;p.calidad=k;p.rbd=r;p.horas=h;if(k!="Postulante"&&!p.desde)p.desde=HOY;if(cm.length)evento(p,"Vínculo","Cambio de "+cm.join(", "));save();go("ficha",id)}
+function toggleDoc(id,i){const p=P(id),x=p.docs[DOCS[i]];x.ok=x.ok?0:1;if(!x.ok)x.vence=null;evento(p,"Documento",DOCS[i]+": "+(x.ok?"recibido":"marcado como faltante"));save();go("ficha",id)}
+function setVence(id,i,v){const p=P(id);p.docs[DOCS[i]].vence=v||null;evento(p,"Documento",DOCS[i]+": vence "+(v||"sin fecha"));save();go("ficha",id)}
+function addEv(e,id){e.preventDefault();evento(P(id),"Nota",e.target.t.value);save();go("ficha",id)}
+
+/* ---------- SELECCIÓN ---------- */
+function seleccion(){return `<h1>Procesos de selección</h1><p class="sub">Un tablero por proceso. Ver el recorrido completo en ${L("mapa",null,"Mapa del proceso")}.</p><div class="card"><details><summary>＋ Nuevo proceso</summary><form class="frm" onsubmit="nuevoProceso(event)"><select name="tipo">${opt(Object.keys(TIPON),"ep",k=>[k,TIPON[k]])}</select><input name="cargo" placeholder="Cargo a llenar" required><select name="rbd">${estOpts("00000")}</select><input name="resp" placeholder="Responsable" required><button class="p">Crear proceso</button></form></details><small class="mu">Cada tipo trae sus etapas base; se copian al crear el proceso.</small></div>
+ ${S.procesos.map((pr,i)=>{const et=ETAPAS[pr.tipo],last=et.length-1;return `<div class="card"><h2>${pr.cod} · ${esc(pr.cargo)} <span class="tag">${TIPON[pr.tipo]}</span></h2><small class="mu">${LEST(pr.rbd)} · Responsable: ${esc(pr.resp)}</small>
+ <div class="kan" style="margin-top:10px">${et.map((n,k)=>`<div class="col"><h4>${n}</h4>${pr.post.filter(x=>x.et==k).map(x=>{const p=P(x.pid);return `<div class="tarj">${LP(p.id)}${x.fuente?` <span class="tag">${x.fuente}</span>`:""}<br><small class="mu">Docs ${nDocs(p)}/7 · ${dif(HOY,x.desde)} d</small><br>${k>0?`<button class="s" onclick="mover(${i},${x.pid},-1)">←</button>`:""}${k<last?`<button class="s" onclick="mover(${i},${x.pid},1)">→</button>`:""}${k==last&&p.calidad=="Postulante"?`<button class="s" onclick="contratar(${i},${x.pid})">Contratar</button>`:""}${k==last&&p.calidad!="Postulante"?`<small class="ok">Contratado/a</small>`:""}</div>`}).join("")}</div>`).join("")}</div>
+ <form class="frm" onsubmit="addPost(event,${i})"><select name="p">${S.personas.filter(p=>!pr.post.some(x=>x.pid==p.id)).map(p=>`<option value="${p.id}">${esc(p.nombre)}</option>`).join("")}</select><button class="p">Agregar postulante</button><small class="mu">¿No está? Créalo en ${L("personas",null,"Personas")}.</small></form></div>`}).join("")}`}
+function nuevoProceso(e){e.preventDefault();const f=e.target,n=S.procesos.length+1;S.procesos.push({cod:"PRO-"+String(n).padStart(3,"0"),tipo:f.tipo.value,cargo:f.cargo.value,rbd:f.rbd.value,resp:f.resp.value,post:[]});save();render()}
+function mover(i,pid,d){const pr=S.procesos[i],x=pr.post.find(q=>q.pid==pid),et=ETAPAS[pr.tipo],de=et[x.et];x.et+=d;x.desde=HOY;evento(P(pid),"Cambio de etapa",`${pr.cod}: de ${de} a ${et[x.et]}`);save();render()}
+function addPost(e,i){e.preventDefault();const pid=+e.target.p.value;if(!pid)return;S.procesos[i].post.push({pid,et:0,desde:HOY});evento(P(pid),"Postulación","Agregado a "+S.procesos[i].cod);save();render()}
+function contratar(i,pid){const pr=S.procesos[i],p=P(pid);p.calidad="Contrata";p.cargo=pr.cargo;p.rbd=pr.rbd;p.desde=HOY;evento(p,"Contratación","Contratado/a por "+pr.cod+"; vínculo creado");
+ const pl=S.plantillas.find(x=>pr.cargo.toLowerCase().includes(x.cargo.toLowerCase()))||S.plantillas[0];if(pl)asignar(pid,pl.id,HOY,true);save();go("onboarding")}
+
+/* ---------- ONBOARDING ---------- */
+function progresoIngreso(ing){const h=ing.tareas.filter(t=>t.hecha).length,n=ing.tareas.length;
+ return `<div class="bar"><i style="width:${n?h/n*100:0}%"></i></div><small class="mu">${h}/${n} tareas · plantilla: ${esc(ing.plantilla)} · ingreso ${ing.fecha}</small><table>${ing.tareas.map((t,k)=>{const at=!t.hecha&&t.vence<HOY;return `<tr><td style="width:28px"><input type="checkbox" ${t.hecha?"checked":""} onchange="toggleTarea(${ing.pid},${k})"></td><td>${esc(t.n)}<br><small class="mu">${t.tipo} · ${t.rol}</small></td><td class="${at?"er":"mu"}">${t.hecha?"hecha "+t.hecha:(at?"atrasada ":"vence ")+t.vence}</td></tr>`}).join("")}</table>`}
+function asignar(pid,plid,fecha,silencio){const pl=S.plantillas.find(x=>x.id==plid),p=P(pid);if(!pl||!p)return;
+ S.ingresos=S.ingresos.filter(i=>i.pid!=pid);S.ingresos.push({pid,plantilla:pl.nombre,fecha,tareas:pl.tareas.map(t=>({n:t.n,tipo:t.tipo,rol:t.rol,vence:addD(fecha,t.dia),hecha:null}))});
+ evento(p,"Onboarding","Plantilla «"+pl.nombre+"» asignada (tareas copiadas)");if(!silencio){save();render()}}
+function toggleTarea(pid,k){const ing=S.ingresos.find(i=>i.pid==pid),t=ing.tareas[k];t.hecha=t.hecha?null:HOY;if(t.hecha)evento(P(pid),"Onboarding","Tarea hecha: "+t.n);save();render()}
+function onboarding(){const vinc=vigentes();
+ return `<h1>Onboarding</h1><p class="sub">Plantillas por cargo y seguimiento de cada ingreso.</p><div class="card"><h2>Ingresos en curso</h2>${S.ingresos.length?S.ingresos.map(i=>`<h3 style="margin-top:14px">${LP(i.pid)}</h3>${progresoIngreso(i)}`).join(""):'<span class="mu">Nadie en onboarding. Contrata a alguien desde Selección, o asigna una plantilla aquí.</span>'}
+ <form class="frm" onsubmit="asignaForm(event)"><select name="p">${vinc.map(p=>`<option value="${p.id}">${esc(p.nombre)}</option>`).join("")}</select><select name="pl">${opt(S.plantillas,null,x=>[x.id,x.nombre])}</select><input name="f" type="date" value="${HOY}"><button class="p">Asignar plantilla</button></form></div>
+ <div class="card"><h2>Plantillas por cargo</h2><details><summary>＋ Nueva plantilla</summary><form class="frm" onsubmit="nuevaPlantilla(event)"><input name="n" placeholder="Nombre" required><input name="c" placeholder="Cargo (palabra clave)" required><button class="p">Crear</button></form></details>
+ ${S.plantillas.map((pl,i)=>`<h3 style="margin-top:14px">${esc(pl.nombre)} <span class="tag">${esc(pl.cargo)}</span></h3><table><tr><th>Tarea</th><th>Tipo</th><th>Responsable</th><th>Día</th><th></th></tr>${pl.tareas.map((t,k)=>`<tr><td>${esc(t.n)}</td><td>${t.tipo}</td><td>${t.rol}</td><td>${t.dia}</td><td><button class="s" onclick="quitaTarea(${i},${k})">Quitar</button></td></tr>`).join("")}</table>
+ <form class="frm" onsubmit="addTarea(event,${i})"><input name="n" placeholder="Nueva tarea" required><select name="t">${opt(TTIPOS)}</select><select name="r">${opt(ROLES)}</select><input name="d" type="number" value="0" style="width:64px" title="Día relativo al ingreso"><button class="s">Agregar tarea</button></form>`).join("")}
+ <small class="mu">Las tareas se copian al asignar: cambiar una plantilla no altera ingresos ya en curso.</small></div>`}
+function asignaForm(e){e.preventDefault();const f=e.target;if(!f.p.value)return;asignar(+f.p.value,+f.pl.value,f.f.value||HOY)}
+function nuevaPlantilla(e){e.preventDefault();S.plantillas.push({id:Math.max(0,...S.plantillas.map(x=>x.id))+1,nombre:e.target.n.value,cargo:e.target.c.value,tareas:[]});save();render()}
+function addTarea(e,i){e.preventDefault();const f=e.target;S.plantillas[i].tareas.push({n:f.n.value,tipo:f.t.value,rol:f.r.value,dia:+f.d.value||0});save();render()}
+function quitaTarea(i,k){S.plantillas[i].tareas.splice(k,1);save();render()}
+
+/* ---------- ESTADÍSTICAS ---------- */
+function barras(rows,dest){const m=Math.max(1,...rows.map(r=>r[1]));return rows.map((r,i)=>`<div class="hb ${dest?"cl":""}" ${dest?`onclick="${dest(r[0])}"`:""}><span class="l">${esc(r[0])}</span><span class="b"><i style="width:${r[1]/m*100}%;background:${SER[i%6]}"></i></span><span class="v">${r[1]}</span></div>`).join("")}
+function estadisticas(){
+ const porEtapa={};S.procesos.forEach(pr=>pr.post.forEach(x=>{const n=ETAPAS[pr.tipo][x.et];porEtapa[n]=(porEtapa[n]||0)+1}));
+ const todas=S.procesos.flatMap(pr=>pr.post.map(x=>dif(HOY,x.desde))),prom=todas.length?Math.round(todas.reduce((a,b)=>a+b,0)/todas.length):0;
+ const t=S.ingresos.flatMap(i=>i.tareas),h=t.filter(x=>x.hecha).length;
+ const porCal={};S.personas.forEach(p=>porCal[p.calidad]=(porCal[p.calidad]||0)+1);
+ const falt={};S.personas.forEach(p=>faltan(p).forEach(d=>falt[d]=(falt[d]||0)+1));
+ const kp=(c,n,t,v)=>`<div class="kpi" style="--c:${c}" onclick="go('${v}')"><div><div class="n">${n}</div>${t}</div></div>`;
+ return `<h1>Estadísticas</h1><p class="sub">Todo sale de lo ya registrado; no hay que cargar nada aparte. Las barras con subrayado al pasar el mouse son enlaces.</p>
+ <div class="g4">${kp("var(--azul)",S.procesos.length,"Procesos","seleccion")}${kp("var(--celeste)",prom,"Días promedio en la etapa actual","seleccion")}${kp("var(--verde)",(t.length?Math.round(h/t.length*100):0)+"%","Tareas de onboarding hechas","onboarding")}${kp("var(--amarillo)",Math.round(S.personas.reduce((a,p)=>a+nDocs(p),0)/(S.personas.length*7)*100)+"%","Documentación completa","documentos")}</div>
+ <div class="grid"><div class="card"><h3>Postulantes por etapa</h3>${Object.keys(porEtapa).length?barras(Object.entries(porEtapa),()=>"go('seleccion')"):'<span class="mu">Sin postulantes en proceso.</span>'}</div>
+ <div class="card"><h3>Personas por calidad</h3>${barras(Object.entries(porCal),k=>`goDot('','${k}')`)}</div>
+ <div class="card"><h3>Documentos que más faltan</h3>${barras(Object.entries(falt).sort((a,b)=>b[1]-a[1]),()=>"go('documentos')")}</div>
+ <div class="card"><h3>Cómo se calcula</h3><small class="mu">Días en la etapa actual: desde el último cambio de etapa. Tareas hechas: sobre todos los ingresos. Documentación: sobre 7 documentos por persona.</small></div></div>`}
+
+/* ---------- DOTACIÓN ---------- */
+let FD={rbd:"",cal:""};
+function goDot(r,c){FD={rbd:r||"",cal:c&&c!="Postulante"?c:""};go("dotacion")}
+const CAB=["Nombre","RUT","Correo","Cargo","Calidad","Establecimiento","Horas","Desde"];
+const CR=String.fromCharCode(13),LF=String.fromCharCode(10),BOM=String.fromCharCode(65279);
+function bajar(rows,name){const t=rows.map(x=>x.map(c=>'"'+String(c==null?"":c).split('"').join('""')+'"').join(";")).join(CR+LF);const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([BOM+t],{type:"text/csv"}));a.download=name;a.click()}
+function csv(){bajar([CAB].concat(dotFil().map(p=>[p.nombre,p.rut,p.email,p.cargo,p.calidad,EST(p.rbd),p.horas,p.desde])),"dotacion_ejemplo.csv")}
+function plantillaCsv(){bajar([CAB,["Nombre Apellido","12.345.678-9","correo@ejemplo.cl","Docente de Historia","Contrata","Escuela Ejemplo A",30,HOY]],"plantilla_dotacion.csv")}
+function parseCSV(t){if(t.charCodeAt(0)==65279)t=t.slice(1);const l1=t.split(LF)[0],d=l1.split(";").length>=l1.split(",").length?";":",";const rows=[];let r=[],c="",q=false;
+ const fin=()=>{r.push(c.endsWith(CR)?c.slice(0,-1):c);rows.push(r);r=[];c=""};
+ for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==d){r.push(c);c=""}else if(ch==LF)fin();else c+=ch}
+ if(c||r.length)fin();return rows.filter(x=>x.some(y=>y.trim()))}
+const norm=s=>String(s).normalize("NFD").split("").filter(ch=>ch.charCodeAt(0)<768||ch.charCodeAt(0)>879).join("").toLowerCase().trim();
+let IMP=null;
+function leerCsv(inp){const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const rows=parseCSV(rd.result);if(rows.length<2){IMP={err:"El archivo no tiene filas."};render();return}
+ const h=rows[0].map(norm),ix=k=>h.indexOf(k);const col={nombre:ix("nombre"),rut:ix("rut"),correo:ix("correo"),cargo:ix("cargo"),calidad:ix("calidad"),est:ix("establecimiento"),horas:ix("horas"),desde:ix("desde")};
+ if(col.nombre<0||col.rut<0){IMP={err:"Faltan las columnas Nombre y RUT. Usa la plantilla."};render();return}
+ const g=(r,k)=>col[k]>=0?(r[col[k]]||"").trim():"";const vistos={};
+ IMP={arch:f.name,filas:rows.slice(1).map((r,n)=>{const o={n:n+2,nombre:g(r,"nombre"),rut:g(r,"rut"),email:g(r,"correo"),cargo:g(r,"cargo"),calidad:g(r,"calidad")||"Contrata",est:g(r,"est"),horas:parseInt(g(r,"horas"))||0,desde:g(r,"desde")};
+  const cal=CALIDADES.find(c=>norm(c)==norm(o.calidad));o.calidad=cal||o.calidad;
+  if(!o.nombre||!o.rut)o.err="Falta nombre o RUT";else if(!cal)o.err="Calidad no válida: "+o.calidad;else if(vistos[norm(o.rut)])o.err="RUT repetido en el archivo";
+  vistos[norm(o.rut)]=1;o.accion=o.err?"error":(S.personas.some(p=>norm(p.rut)==norm(o.rut))?"actualizar":"crear");return o})};render()};rd.readAsText(inp.files[0],"UTF-8")}
+function aplicaImp(){let c=0,a=0;IMP.filas.filter(o=>!o.err).forEach(o=>{let e=S.estab.find(x=>norm(x.nombre)==norm(o.est));if(!e&&o.est){e={rbd:"X"+(S.estab.length+1),nombre:o.est,comuna:"—"};S.estab.push(e)}const rbd=e?e.rbd:"00000";
+  let p=S.personas.find(x=>norm(x.rut)==norm(o.rut));
+  if(p){const cm=[];if(o.cargo&&o.cargo!=p.cargo)cm.push("cargo: "+o.cargo);if(o.calidad!=p.calidad)cm.push("calidad: "+o.calidad);if(rbd!=p.rbd)cm.push("establecimiento: "+EST(rbd));if(o.horas&&o.horas!=p.horas)cm.push("horas: "+o.horas);
+   Object.assign(p,{cargo:o.cargo||p.cargo,calidad:o.calidad,rbd,horas:o.horas||p.horas,email:o.email||p.email,desde:o.desde||p.desde||HOY});evento(p,"Carga masiva","Actualizado desde archivo"+(cm.length?" ("+cm.join(", ")+")":""));a++}
+  else{p={id:Math.max(0,...S.personas.map(x=>x.id))+1,rut:o.rut,nombre:o.nombre,email:o.email,cargo:o.cargo,calidad:o.calidad,rbd,horas:o.horas,desde:o.calidad=="Postulante"?"":(o.desde||HOY),tramo:"",docs:mkDocs([0,0,0,0,0,0,0],[]),eval:[],ev:[]};evento(p,"Carga masiva","Creado desde archivo");S.personas.push(p);c++}});
+ IMP={ok:`Listo: ${c} personas nuevas y ${a} actualizadas.`};save();render()}
+const dotFil=()=>vigentes().filter(p=>(!FD.rbd||p.rbd==FD.rbd)&&(!FD.cal||p.calidad==FD.cal));
+function impHtml(){if(!IMP)return "";if(IMP.err||IMP.ok)return `<div class="prev ${IMP.err?"er":"ok"}" style="margin-bottom:12px">${esc(IMP.err||IMP.ok)} <a class="v" onclick="IMP=null;render()">cerrar</a></div>`;
+ const n=k=>IMP.filas.filter(o=>o.accion==k).length;
+ return `<div class="card" style="background:var(--soft)"><h3>Vista previa de «${esc(IMP.arch)}»</h3><b>${n("crear")}</b> nuevas · <b>${n("actualizar")}</b> se actualizan (por RUT) · <b class="${n("error")?"er":""}">${n("error")}</b> con error (se omiten)
+ <table><tr><th>Fila</th><th>Nombre</th><th>RUT</th><th>Calidad</th><th>Acción</th></tr>${IMP.filas.slice(0,15).map(o=>`<tr><td>${o.n}</td><td>${esc(o.nombre)}</td><td>${esc(o.rut)}</td><td>${esc(o.calidad)}</td><td class="${o.err?"er":o.accion=="crear"?"ok":""}">${o.err?esc(o.err):o.accion}</td></tr>`).join("")}</table>${IMP.filas.length>15?`<small class="mu">…y ${IMP.filas.length-15} filas más</small>`:""}
+ <div class="frm"><button class="p" onclick="aplicaImp()" ${n("crear")+n("actualizar")?"":"disabled"}>Aplicar carga</button><button class="s" onclick="IMP=null;render()">Cancelar</button></div></div>`}
+function dotacion(){const v=dotFil(),hrs=v.reduce((a,p)=>a+(+p.horas||0),0);
+ return `<h1>Dotación y vínculos</h1><p class="sub">Quién está en qué establecimiento, con qué calidad y horas.</p><div class="card"><div class="frm" style="margin:0 0 12px"><select onchange="FD.rbd=this.value;render()"><option value="">Todos los establecimientos</option>${estOpts(FD.rbd)}</select><select onchange="FD.cal=this.value;render()"><option value="">Todas las calidades</option>${opt(CALIDADES.slice(1),FD.cal)}</select><span class="mu">${v.length} personas · ${hrs} horas</span><span style="margin-left:auto"></span><button class="s" onclick="csv()">${ic("dl")} Exportar CSV</button><label class="s" style="cursor:pointer;border:1px solid var(--border);border-radius:8px;padding:2px 9px;font-size:12px">Cargar CSV<input type="file" accept=".csv,text/csv" hidden onchange="leerCsv(this);this.value=''"></label><button class="s" onclick="plantillaCsv()">Plantilla</button></div>${impHtml()}
+ <table><tr><th>Persona</th><th>Cargo</th><th>Calidad</th><th>Establecimiento</th><th>Horas</th><th>Desde</th></tr>${v.map(p=>`<tr class="fila" onclick="go('ficha',${p.id})"><td><b>${esc(p.nombre)}</b></td><td>${esc(p.cargo)}</td><td>${TAG(p.calidad)}</td><td>${LEST(p.rbd)}</td><td>${p.horas}</td><td>${p.desde}</td></tr>`).join("")}</table></div>`}
+
+/* ---------- DOCUMENTOS ---------- */
+function documentos(){const filas=[];S.personas.forEach(p=>DOCS.forEach(d=>{const x=p.docs[d];if(x.ok&&x.vence)filas.push({p,d,v:x.vence,e:estVence(x.vence)})}));filas.sort((a,b)=>a.v<b.v?-1:1);
+ const falta=S.personas.filter(p=>faltan(p).length);
+ return `<h1>Documentos y vencimientos</h1><p class="sub">Qué vence y qué falta, para todas las personas.</p><div class="card"><h2>Vencimientos</h2><table><tr><th>Persona</th><th>Documento</th><th>Vence</th><th>Estado</th></tr>${filas.map(f=>`<tr class="fila" onclick="go('ficha',${f.p.id})"><td>${LP(f.p.id)}</td><td>${f.d}</td><td>${f.v}</td><td class="${clsVence(f.e)}"><b>${f.e}</b> (${dif(f.v,HOY)} d)</td></tr>`).join("")}</table></div>
+ <div class="card"><h2>Documentación pendiente</h2><table><tr><th>Persona</th><th>Faltan</th></tr>${falta.map(p=>`<tr class="fila" onclick="go('ficha',${p.id})"><td>${LP(p.id)} ${TAG(p.calidad)}</td><td class="er">${faltan(p).join(", ")}</td></tr>`).join("")}</table></div>`}
+
+/* ---------- DESEMPEÑO (mockup) ---------- */
+function desempeno(){return `<h1>Desempeño y Tramo de Carrera Docente</h1><p class="sub">Evaluaciones y tramo por persona.</p><div class="card">
+ <table><tr><th>Persona</th><th>Cargo</th><th>Tramo CDC</th><th>Última evaluación</th><th></th></tr>${vigentes().map(p=>{const e=p.eval[p.eval.length-1];return `<tr><td>${LP(p.id)}</td><td>${esc(p.cargo)}</td><td><select onchange="setTramo(${p.id},this.value)"><option value="">—</option>${opt(TRAMOS,p.tramo)}</select></td><td>${e?`${e.anio}: ${e.puntaje} (${esc(e.nivel)})`:'<span class="mu">sin registro</span>'}</td><td><details><summary>＋ evaluación</summary><form class="frm" onsubmit="addEval(event,${p.id})"><input name="a" type="number" value="${HOY.slice(0,4)}" style="width:80px"><input name="pt" type="number" step="0.1" placeholder="Puntaje" style="width:84px" required><input name="n" placeholder="Nivel" required style="width:110px"><button class="s">Guardar</button></form></details></td></tr>`}).join("")}</table></div>`}
+function setTramo(id,v){const p=P(id);p.tramo=v;evento(p,"Desempeño","Tramo CDC: "+(v||"sin tramo"));save()}
+function addEval(e,id){e.preventDefault();const f=e.target,p=P(id);p.eval.push({anio:+f.a.value,puntaje:+f.pt.value,nivel:f.n.value});evento(p,"Desempeño",`Evaluación ${f.a.value}: ${f.pt.value} (${f.n.value})`);save();render()}
+
+/* ---------- COMUNICACIONES (mockup) ---------- */
+const GRUPOS={todos:["Toda la dotación",p=>p.calidad!="Postulante"],falt:["Con documentos pendientes",p=>faltan(p).length>0],venc:["Con documentos por vencer o vencidos",p=>vencidosDe(p).length>0],post:["Postulantes",p=>p.calidad=="Postulante"]};
+let CF={g:"falt",t:"Hola {nombre}, para completar tu ficha como {cargo} nos faltan estos documentos: {docs_faltantes}. Por favor envíalos a GDP."};
+const vars=(t,p)=>t.replace(/\{nombre\}/g,p.nombre).replace(/\{cargo\}/g,p.cargo||"—").replace(/\{docs_faltantes\}/g,faltan(p).join(", ")||"ninguno");
+function comunicaciones(){const dest=S.personas.filter(GRUPOS[CF.g][1]);
+ return `<h1>Comunicaciones</h1><p class="sub">Mensajes por grupo de personas.</p><div class="card">
+ <div class="frm" style="margin:0 0 8px"><select onchange="CF.g=this.value;render()">${opt(Object.keys(GRUPOS),CF.g,k=>[k,GRUPOS[k][0]])}</select><span class="mu">${dest.length} destinatarios: ${dest.slice(0,6).map(p=>LP(p.id)).join(", ")}${dest.length>6?"…":""}</span></div>
+ <textarea rows="4" style="width:100%" oninput="CF.t=this.value;const d=S.personas.filter(GRUPOS[CF.g][1]);document.getElementById('prev').textContent=d[0]?vars(CF.t,d[0]):''">${esc(CF.t)}</textarea><small class="mu">Variables: {nombre} {cargo} {docs_faltantes}</small>
+ <h3 style="margin-top:12px">Vista previa (primer destinatario)</h3><div class="prev" id="prev">${dest[0]?esc(vars(CF.t,dest[0])):"Sin destinatarios en este grupo."}</div>
+ <div class="frm"><button class="p" onclick="enviaSim()" ${dest.length?"":"disabled"}>Enviar</button></div></div>
+ <div class="card"><h3>Historial</h3>${S.ev_com.length?`<table>${S.ev_com.map(c=>`<tr><td>${c[0]}</td><td>${esc(c[1])}</td><td>${c[2]} destinatarios</td></tr>`).join("")}</table>`:'<span class="mu">Sin envíos.</span>'}</div>`}
+function enviaSim(){const dest=S.personas.filter(GRUPOS[CF.g][1]);S.ev_com.unshift([HOY,GRUPOS[CF.g][0],dest.length]);dest.forEach(p=>evento(p,"Comunicación","Mensaje enviado (simulado)"));save();render()}
+
+/* ---------- PORTAL DE POSTULACIÓN (vista pública simulada) ---------- */
+let PF={paso:0,proc:null,d:{nombre:"",rut:"",email:"",tel:""},f:{},msg:"",cod:""};
+const rutLimpio=r=>r.split("").filter(x=>"0123456789kK".includes(x)).join("").toUpperCase();
+function rutOk(r){const c=rutLimpio(r);if(c.length<8)return false;const cu=c.slice(0,-1),dv=c.slice(-1);let t=0,m=2;for(let i=cu.length-1;i>=0;i--){t+=(+cu[i])*m;m=m==7?2:m+1}const e=11-t%11;return(e==11?"0":e==10?"K":String(e))==dv}
+function rutFmt(r){const c=rutLimpio(r);if(c.length<2)return r;let b=c.slice(0,-1),o="";while(b.length>3){o="."+b.slice(-3)+o;b=b.slice(0,-3)}return b+o+"-"+c.slice(-1)}
+function pfIr(n){PF.paso=n;PF.msg="";render();window.scrollTo(0,0)}
+function pfElegir(i){PF.proc=i;pfIr(1)}
+function pfLee(){["nombre","rut","email","tel"].forEach(k=>{const e=document.getElementById("pf-"+k);if(e)PF.d[k]=e.value.trim()})}
+function pfSig(){pfLee();if(PF.paso==1){if(!PF.d.nombre){PF.msg="Escribe tu nombre completo.";return render()}if(!rutOk(PF.d.rut)){PF.msg="El RUT no es válido. Revisa el dígito verificador.";return render()}if(!PF.d.email||!PF.d.email.includes("@")){PF.msg="Escribe un correo válido.";return render()}PF.d.rut=rutFmt(PF.d.rut)}
+ if(PF.paso==2&&!PF.f["CV"]){PF.msg="El CV es obligatorio. Los otros documentos puedes entregarlos después.";return render()}pfIr(PF.paso+1)}
+function pfArchivo(i,inp){const f=inp.files[0];PF.f[DOCS[i]]=f?f.name:"";PF.b=PF.b||{};PF.b[DOCS[i]]=f;pfLee();render()}
+async function pfEnviar(){const c=document.getElementById("pf-acepto");if(!c||!c.checked){PF.msg="Debes aceptar el tratamiento de tus datos para postular.";return render()}
+ const pr=S.procesos[PF.proc],d=PF.d;let p=S.personas.find(x=>rutLimpio(x.rut)==rutLimpio(d.rut));
+ if(p&&pr.post.some(x=>x.pid==p.id)){PF.msg="Ya tienes una postulación a este cargo.";return render()}
+ if(!p){p={id:Math.max(0,...S.personas.map(x=>x.id))+1,rut:d.rut,nombre:d.nombre,email:d.email,cargo:pr.cargo,calidad:"Postulante",rbd:pr.rbd,horas:0,desde:"",tramo:"",docs:mkDocs([0,0,0,0,0,0,0],[]),eval:[],ev:[]};S.personas.push(p)}
+ for(const n of DOCS)if(PF.f[n]){p.docs[n].ok=1;if(DB&&PF.b[n])await guardarArchivo(p.id,n,PF.b[n])}
+evento(p,"Postulación","Postuló por el portal a "+pr.cod+" ("+Object.keys(PF.f).filter(k=>PF.f[k]).length+" documentos adjuntos)");p.ev[0][3]="Portal (postulante)";
+ pr.post.push({pid:p.id,et:0,desde:HOY,fuente:"Portal"});save();PF.cod="POST-"+String(Math.floor(1000+Math.random()*9000));PF.paso=4;PF.msg="";render()}
+function pfNuevo(){PF={paso:0,proc:null,d:{nombre:"",rut:"",email:"",tel:""},f:{},msg:"",cod:""};render()}
+function portal(){const pasos=["Cargo","Tus datos","Documentos","Revisar y enviar"],pr=S.procesos[PF.proc];
+ const head=`<div class="pbar"><b>DEMO</b><a onclick="pfNuevo();go('inicio')">← Plataforma interna</a></div><div class="phead"><img src="assets/${document.documentElement.dataset.theme=="dark"?"logo-blanco":"logo"}.png" alt="SLEP Del Pino"><div><h1 style="margin:0">Trabaja con nosotros</h1><span class="mu">Servicio Local de Educación Pública Del Pino</span></div></div>`;
+ const st=PF.paso<4?`<div class="pstep">${pasos.map((n,i)=>`<span class="${i<PF.paso?"ok":i==PF.paso?"now":""}">${i+1}. ${n}</span>`).join("")}</div>`:"";
+ const err=PF.msg?`<div class="perr">${esc(PF.msg)}</div>`:"";let b="";
+ if(PF.paso==0)b=`<h2>Cargos abiertos</h2>${S.procesos.length?S.procesos.map((x,i)=>`<div class="card"><h2>${esc(x.cargo)}</h2><span class="tag">${TIPON[x.tipo]}</span> <span class="mu">${esc(EST(x.rbd))}</span><div class="frm"><button class="p" onclick="pfElegir(${i})">Postular</button></div></div>`).join(""):'<div class="card mu">No hay cargos abiertos por ahora.</div>'}<small class="mu">Los cargos que ves aquí son los procesos abiertos en Selección.</small>`;
+ if(PF.paso==1)b=`<div class="card"><h2>Postulas a: ${esc(pr.cargo)}</h2>${err}<div class="fld"><label for="pf-nombre">Nombre completo</label><input id="pf-nombre" value="${esc(PF.d.nombre)}" autocomplete="off"></div><div class="fld"><label for="pf-rut">RUT</label><input id="pf-rut" value="${esc(PF.d.rut)}" placeholder="12.345.678-5"></div><div class="fld"><label for="pf-email">Correo</label><input id="pf-email" type="email" value="${esc(PF.d.email)}"></div><div class="fld"><label for="pf-tel">Teléfono (opcional)</label><input id="pf-tel" value="${esc(PF.d.tel)}"></div><div class="frm"><button class="s" onclick="pfIr(0)">← Atrás</button><button class="p" onclick="pfSig()">Siguiente</button></div></div>`;
+ if(PF.paso==2)b=`<div class="card"><h2>Documentos</h2><p class="mu" style="margin-top:0">Adjunta lo que tengas. El CV es obligatorio; el resto puedes entregarlo más adelante.</p>${err}${DOCS.map((d,i)=>`<div class="fup"><b>${d}${i==0?" *":""}</b>${PF.f[d]?`<span class="ok">✓ ${esc(PF.f[d])}</span>`:'<span class="mu">sin archivo</span>'}<input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="pfArchivo(${i},this)"></div>`).join("")}<div class="frm"><button class="s" onclick="pfIr(1)">← Atrás</button><button class="p" onclick="pfSig()">Siguiente</button></div></div>`;
+ if(PF.paso==3){const n=Object.keys(PF.f).filter(k=>PF.f[k]);b=`<div class="card"><h2>Revisa y envía</h2>${err}<table><tr><th>Cargo</th><td>${esc(pr.cargo)}</td></tr><tr><th>Nombre</th><td>${esc(PF.d.nombre)}</td></tr><tr><th>RUT</th><td>${esc(PF.d.rut)}</td></tr><tr><th>Correo</th><td>${esc(PF.d.email)}</td></tr><tr><th>Documentos</th><td>${n.length}/7: ${esc(n.join(", "))||"ninguno"}</td></tr></table><label style="display:flex;gap:8px;margin-top:12px"><input type="checkbox" id="pf-acepto"> <span>Acepto que el SLEP Del Pino trate mis datos personales solo para este proceso de selección.</span></label><div class="frm"><button class="s" onclick="pfIr(2)">← Atrás</button><button class="p" onclick="pfEnviar()">Enviar postulación</button></div></div>`}
+ if(PF.paso==4)b=`<div class="card" style="text-align:center"><h2>¡Postulación recibida!</h2><div class="cod">${PF.cod}</div><p>Guarda este código para consultar tu postulación.</p><p class="mu">Te escribiremos a ${esc(PF.d.email)} cuando avance. Si te faltaron documentos, podrás entregarlos después.</p><div class="frm" style="justify-content:center"><button class="p" onclick="pfNuevo()">Postular a otro cargo</button></div></div>
+ <div class="card" style="background:var(--soft)"><h3>Lo que verá GDP (vista interna)</h3>La postulación ya aparece en la primera etapa de ${esc(S.procesos[PF.proc].cod)}, con su ficha y sus documentos marcados como recibidos.<div class="frm"><button class="s" onclick="go('seleccion')">Ver en Selección</button><button class="s" onclick="go('ficha',${(S.personas.find(x=>rutLimpio(x.rut)==rutLimpio(PF.d.rut))||{}).id})">Ver la ficha</button></div></div>`;
+ return head+st+b}
+const VIEWS={portal,inicio,mapa,personas,ficha,carpetas,seleccion,onboarding,estadisticas,dotacion,documentos,desempeno,comunicaciones};
+fromHash();
+abrirDB().then(d=>{DB=d;return leerArchivos()}).then(render).catch(()=>{});
+</script></body></html>
