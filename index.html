@@ -100,7 +100,7 @@ details{margin-bottom:12px}summary{cursor:pointer;color:var(--brand);font-weight
 .cod{font-size:28px;font-weight:900;color:var(--brand);letter-spacing:.06em}
 </style></head><body>
 <div class="shell"><aside id="nav"></aside>
-<div><div class="demo"><b>DEMO</b><span><span id="nube"></span> · <b id="quien"></b> · <a class="v" id="reset" onclick="reset()">Restablecer datos</a> <a class="v" onclick="salir()">Salir</a></span></div>
+<div><div class="demo"><b>DEMO</b><span><span id="nube"></span> · <b id="quien"></b> · <a class="v" onclick="salir()">Salir</a></span></div>
 <div class="top"><div class="crumb" id="crumb"></div><div class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><input id="q" placeholder="Buscar persona, proceso o módulo…" oninput="buscar(this.value)" onblur="setTimeout(()=>document.getElementById('res').style.display='none',200)" autocomplete="off"><div id="res"></div></div><button class="ibtn" onclick="tema()" title="Tema claro/oscuro">◐</button></div>
 <main id="app"></main></div></div>
 <div id="acceso"><div class="caja"><img src="assets/logo.png" alt="SLEP Del Pino"><div><span class="tag demo-t">DEMO</span></div><h2 style="margin-top:10px">Gestión de Personas</h2><form onsubmit="entrar(event)"><select id="usuario" required><option value="">Elige tu perfil</option></select><button class="p">Ingresar</button></form><p style="margin:14px 0 0"><a class="v" onclick="go('portal')">Portal de postulación</a></p></div></div>
