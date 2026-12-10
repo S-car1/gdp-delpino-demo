@@ -92,7 +92,7 @@ details{margin-bottom:12px}summary{cursor:pointer;color:var(--brand);font-weight
 :root[data-theme=dark] .perr{background:#3a1519;color:#ffb3bb;border-color:#6b2730}
 #acceso{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;place-items:center;padding:16px}
 #acceso .caja{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--brand);border-radius:14px;padding:26px;width:340px;max-width:100%;text-align:center}
-#acceso img{width:170px;margin-bottom:10px}.perfil{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-bottom:8px;cursor:pointer}.perfil:hover{background:var(--soft);border-color:var(--brand)}.perfil small{display:block;color:var(--muted)}
+#acceso img{width:170px;margin-bottom:10px}#acceso select,#acceso .p{width:100%;margin-bottom:12px}
 .tag.demo-t{background:var(--amarillo);color:var(--tinta)}
 .carp{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.carp .card{cursor:pointer;margin:0}.carp .card:hover{box-shadow:0 4px 14px #0002}.carp svg{width:30px;height:30px;color:var(--amarillo)}
 .arch{display:flex;gap:6px;align-items:center;font-size:12px;margin:2px 0}
@@ -100,10 +100,10 @@ details{margin-bottom:12px}summary{cursor:pointer;color:var(--brand);font-weight
 .cod{font-size:28px;font-weight:900;color:var(--brand);letter-spacing:.06em}
 </style></head><body>
 <div class="shell"><aside id="nav"></aside>
-<div><div class="demo"><b>DEMO</b><span><b id="quien"></b> · <a class="v" id="reset" onclick="reset()">Restablecer datos</a> <a class="v" onclick="salir()">Cambiar perfil</a></span></div>
+<div><div class="demo"><b>DEMO</b><span><span id="nube"></span> · <b id="quien"></b> · <a class="v" id="reset" onclick="reset()">Restablecer datos</a> <a class="v" onclick="salir()">Salir</a></span></div>
 <div class="top"><div class="crumb" id="crumb"></div><div class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><input id="q" placeholder="Buscar persona, proceso o módulo…" oninput="buscar(this.value)" onblur="setTimeout(()=>document.getElementById('res').style.display='none',200)" autocomplete="off"><div id="res"></div></div><button class="ibtn" onclick="tema()" title="Tema claro/oscuro">◐</button></div>
 <main id="app"></main></div></div>
-<div id="acceso"><div class="caja"><img src="assets/logo.png" alt="SLEP Del Pino"><div><span class="tag demo-t">DEMO</span></div><h2 style="margin-top:10px">Gestión de Personas</h2><p class="mu">Elige tu perfil</p><div id="perfiles"></div><p style="margin:14px 0 0"><a class="v" onclick="go('portal')">Portal de postulación</a></p></div></div>
+<div id="acceso"><div class="caja"><img src="assets/logo.png" alt="SLEP Del Pino"><div><span class="tag demo-t">DEMO</span></div><h2 style="margin-top:10px">Gestión de Personas</h2><form onsubmit="entrar(event)"><select id="usuario" required><option value="">Elige tu perfil</option></select><button class="p">Ingresar</button></form><p style="margin:14px 0 0"><a class="v" onclick="go('portal')">Portal de postulación</a></p></div></div>
 <script>
 const IC={folder:'<path d="M3 6h6l2 2h10v11H3z"/>',home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.2 4.5 2 4.5 4.8"/>',funnel:'<path d="M3 4h18l-7 8.5V20l-4-2v-5.5z"/>',clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',build:'<path d="M4 21V5l8-2v18M12 9h8v12M4 21h16M7 9h2M7 13h2M7 17h2M15 13h2M15 17h2"/>',file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',award:'<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-3 5 3-1.5-7.5"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',map:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6 8.2l4.5 7.6M18 8.2l-4.5 7.6"/>',alert:'<path d="M12 3 2 20h20zM12 10v4M12 17.5v.1"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',dl:'<path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24">${IC[n]}</svg>`;
@@ -139,8 +139,9 @@ function seed(){return{
  {id:2,nombre:"Docente",cargo:"Docente",tareas:[{n:"Firmar contrato",tipo:"Firma",rol:"GDP",dia:0},{n:"Entregar documentos de ingreso completos",tipo:"Documento",rol:"Funcionario",dia:0},{n:"Presentación con el equipo directivo",tipo:"Reunión",rol:"Jefatura",dia:1}]}],
  ingresos:[],ev_com:[]}}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.personas)return x}catch(e){}return seed()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function reset(){if(confirm("¿Volver a los datos de ejemplo? Se pierde lo que hayas agregado.")){localStorage.removeItem(KEY);S=seed();if(DB)tx("readwrite",o=>o.clear()).then(leerArchivos).then(render);go("inicio")}}
+function guardaLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){guardaLocal();programar()}
+function reset(){if(confirm("¿Volver a los datos de ejemplo? Se pierde lo que hayas agregado.")){localStorage.removeItem(KEY);S=seed();save();if(DB)tx("readwrite",o=>o.clear()).then(leerArchivos).then(render);go("inicio")}}
 function tema(){const d=document.documentElement;const n=d.dataset.theme=="dark"?"":"dark";if(n)d.dataset.theme=n;else delete d.dataset.theme;try{localStorage.setItem("gdp_tema",n)}catch(e){}}
 try{if(localStorage.getItem("gdp_tema")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}
 S=load();
@@ -150,25 +151,10 @@ const nDocs=p=>Object.values(p.docs).filter(d=>d.ok).length;
 const faltan=p=>DOCS.filter(d=>!p.docs[d].ok);
 const estVence=v=>!v?"":(dif(v,HOY)<0?"vencido":dif(v,HOY)<=30?"por vencer":"vigente");
 const clsVence=e=>e=="vencido"?"er":e=="por vencer"?"wa":"ok";
-const PERFILES=[["Osvaldo","jefatura"],["Andrés","gdp"],["Sebastián","admin"],["Claudia","gdp"],["Yanara","tarea"]];
-const ROL={admin:{n:"Administrador",d:"Todo, y restablecer la demo"},gdp:{n:"GDP",d:"Gestiona personas, selección e ingresos"},
- jefatura:{n:"Jefatura",d:"Consulta, agrega notas y evaluaciones",ve:["inicio","mapa","personas","ficha","carpetas","seleccion","onboarding","estadisticas","dotacion","documentos","desempeno"],hace:["addEv","addEval","toggleTarea"],tareas:"Jefatura"},
- tarea:{n:"Responsable TI",d:"Solo sus tareas de ingreso",ve:["onboarding","mapa"],hace:["toggleTarea"],tareas:"TI"}};
-const usuario=()=>{try{const u=sessionStorage.getItem("gdp_user");return PERFILES.some(p=>p[0]==u)?u:""}catch(e){return ""}};
-const rol=()=>ROL[(PERFILES.find(p=>p[0]==usuario())||["","admin"])[1]];
-const puede=v=>v=="portal"||!rol().ve||rol().ve.includes(v);
+const PERFILES=["Osvaldo","Andrés","Sebastián","Claudia","Yanara"];
+const usuario=()=>{try{const u=sessionStorage.getItem("gdp_user");return PERFILES.includes(u)?u:""}catch(e){return ""}};
 const evento=(p,tipo,desc)=>p.ev.unshift([HOY,tipo,desc,usuario()||"Demo"]);
-function entrar(u){try{sessionStorage.setItem("gdp_user",u)}catch(x){}go(PERFILES.find(p=>p[0]==u)[1]=="tarea"?"onboarding":"inicio")}
-const EDITA=/\b(guardaVinculo|toggleDoc|setVence|subir|borrarArchivo|nuevaPersona|nuevoProceso|mover|contratar|addPost|asignaForm|nuevaPlantilla|addTarea|quitaTarea|setTramo|leerCsv|aplicaImp|enviaSim|toggleTarea|addEv|addEval)\((\d*),?(\d*)/;
-/* quita de la pantalla lo que el perfil no puede hacer (solo es la interfaz: en una demo no hay seguridad real) */
-function aplicaPermisos(){const R=rol();if(!R.hace||V=="portal")return;
- document.querySelectorAll("#app [onclick],#app [onchange],#app [onsubmit]").forEach(el=>{const m=["onclick","onchange","onsubmit"].map(a=>el.getAttribute(a)||"").join(";").match(EDITA);if(!m)return;
-  if(m[1]=="toggleTarea"){const ing=S.ingresos.find(i=>i.pid==+m[2]);if(!ing||ing.tareas[+m[3]].rol!=R.tareas)el.disabled=true;return}
-  if(R.hace.includes(m[1]))return;
-  if(el.tagName=="FORM")(el.closest("details")||el).remove();else if(el.type=="file")el.closest("label").remove();else if(el.tagName=="BUTTON")el.remove();else el.disabled=true});
- document.querySelectorAll("#app [id^=v-],#app [onclick*=plantillaCsv]").forEach(el=>el.disabled=true)}
-function misTareas(){const R=rol(),l=S.ingresos.flatMap(i=>i.tareas.map((t,k)=>({i,t,k}))).filter(x=>x.t.rol==R.tareas);
- return `<h1>Mis tareas</h1><p class="sub">Tareas de ingreso asignadas a ${R.tareas}.</p><div class="card">${l.length?`<table>${l.map(x=>`<tr><td style="width:28px"><input type="checkbox" ${x.t.hecha?"checked":""} onchange="toggleTarea(${x.i.pid},${x.k})"></td><td>${esc(x.t.n)}<br><small class="mu">${esc(P(x.i.pid).nombre)}</small></td><td class="mu">${x.t.hecha?"hecha "+x.t.hecha:"vence "+x.t.vence}</td></tr>`).join("")}</table>`:'<span class="mu">No tienes tareas pendientes. Aparecen cuando GDP contrata a alguien o asigna una plantilla.</span>'}</div>`}
+function entrar(e){e.preventDefault();try{sessionStorage.setItem("gdp_user",document.getElementById("usuario").value)}catch(x){}go("inicio");traer()}
 function salir(){try{sessionStorage.removeItem("gdp_user")}catch(x){}go("inicio")}
 const opt=(arr,sel,f)=>arr.map(x=>{const v=f?f(x)[0]:x,l=f?f(x)[1]:x;return `<option value="${esc(v)}" ${v==sel?"selected":""}>${esc(l)}</option>`}).join("");
 const estOpts=sel=>opt(S.estab,sel,e=>[e.rbd,e.nombre]);
@@ -180,23 +166,54 @@ const TAG=c=>`<a class="tag t-${c}" style="cursor:pointer" onclick="event.stopPr
 const vigentes=()=>S.personas.filter(p=>p.calidad!="Postulante");
 const vencidosDe=p=>DOCS.filter(d=>p.docs[d].ok&&p.docs[d].vence&&["vencido","por vencer"].includes(estVence(p.docs[d].vence)));
 
-/* ---------- archivos (IndexedDB del navegador) ---------- */
+/* ---------- guardado en Drive (Apps Script) ---------- */
+const API="";  /* URL de la aplicación web; vacío = solo este navegador */
+let REV=0,TIMER=null,ENVIANDO=false,PENDIENTE=false,LISTO=false;
+const nube=t=>{const e=document.getElementById("nube");if(e)e.textContent=t};
+const apiPost=o=>fetch(API,{method:"POST",body:JSON.stringify(o)}).then(r=>r.json());
+function vistas(){return{
+ "Personas":S.personas.map(p=>[p.nombre,p.rut,p.cargo,p.calidad,EST(p.rbd),p.horas,p.desde,nDocs(p)+" de 7"]),
+ "Selección":S.procesos.flatMap(pr=>pr.post.map(x=>[pr.cod,TIPON[pr.tipo],pr.cargo,P(x.pid).nombre,ETAPAS[pr.tipo][x.et],x.desde])),
+ "Onboarding":S.ingresos.flatMap(i=>i.tareas.map(t=>[P(i.pid).nombre,t.n,t.rol,t.vence,t.hecha||""])),
+ "Historial":S.personas.flatMap(p=>p.ev.map(e=>[e[0],p.nombre,e[1],e[2],e[3]])).sort((a,b)=>a[0]<b[0]?1:-1)}}
+function programar(){if(!API||!LISTO)return;PENDIENTE=true;nube("Guardando…");clearTimeout(TIMER);TIMER=setTimeout(enviar,1500)}
+async function enviar(){if(ENVIANDO||!PENDIENTE)return;ENVIANDO=true;PENDIENTE=false;
+ try{const r=await apiPost({accion:"estado",base:REV,estado:S,vistas:vistas(),usuario:usuario()||"Portal"});
+  if(r.ok){REV=r.rev;nube("Guardado en Drive ✓")}
+  else if(r.conflicto){REV=r.rev;S=r.estado;guardaLocal();PENDIENTE=false;render();nube("Actualizado desde Drive");alert("Otra persona guardó antes. Se cargó su versión: repite tu último cambio.")}
+  else nube("No se pudo guardar en Drive")}
+ catch(e){PENDIENTE=true;nube("Sin conexión con Drive")}
+ ENVIANDO=false;if(PENDIENTE){clearTimeout(TIMER);TIMER=setTimeout(enviar,5000)}}
+async function traer(){if(!API){nube("Solo en este navegador");return}if(ENVIANDO||PENDIENTE)return;nube("Cargando…");
+ try{const r=await fetch(API).then(r=>r.json());LISTO=true;
+  if(r.estado){REV=r.rev;S=r.estado;guardaLocal();render()}else{REV=r.rev;programar()}
+  nube("Guardado en Drive ✓")}catch(e){nube("Sin conexión con Drive")}}
+window.addEventListener("focus",traer);
+const base64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=()=>no(r.error);r.readAsDataURL(f)});
+const lista=()=>API?(S.archivos=S.archivos||[]):FILES;
+
+/* ---------- archivos (sin Drive quedan en IndexedDB del navegador) ---------- */
 const SUB=["Selección","Contrato y anexos","Capacitaciones","Otros"];
 let FILES=[],DB=null;
 const abrirDB=()=>new Promise((ok,no)=>{const q=indexedDB.open("gdp_archivos",1);q.onupgradeneeded=()=>q.result.createObjectStore("f",{keyPath:"id",autoIncrement:true});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const tx=(modo,fn)=>new Promise((ok,no)=>{const t=DB.transaction("f",modo),q=fn(t.objectStore("f"));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)});
 async function leerArchivos(){if(DB)FILES=await tx("readonly",o=>o.getAll())}
-async function guardarArchivo(pid,carpeta,file){if(!DB){alert("Este navegador no permite guardar archivos.");return false}if(file.size>5e6){alert("Máximo 5 MB por archivo.");return false}
- await tx("readwrite",o=>o.add({pid,carpeta,nombre:file.name,fecha:HOY,blob:file}));await leerArchivos();return true}
+async function guardarArchivo(pid,carpeta,file){if(file.size>5e6){alert("Máximo 5 MB por archivo.");return false}
+ if(API){nube("Subiendo archivo…");try{const r=await apiPost({accion:"archivo",persona:P(pid).nombre,carpeta,nombre:file.name,tipo:file.type,datos:await base64(file)});if(!r.ok)throw r.error;lista().push({id:r.id,pid,carpeta,nombre:file.name,fecha:HOY});save();return true}catch(e){nube("No se pudo subir");alert("No se pudo subir el archivo a Drive.");return false}}
+ if(!DB){alert("Este navegador no permite guardar archivos.");return false}await tx("readwrite",o=>o.add({pid,carpeta,nombre:file.name,fecha:HOY,blob:file}));await leerArchivos();return true}
 async function subir(pid,carpeta,inp){const f=inp.files[0];inp.value="";if(!f||!await guardarArchivo(pid,carpeta,f))return;const p=P(pid);if(p.docs[carpeta])p.docs[carpeta].ok=1;evento(p,"Documento",carpeta+": archivo «"+f.name+"» subido");save();render()}
-async function borrarArchivo(id){const f=FILES.find(x=>x.id==id);if(!f||!confirm("¿Eliminar «"+f.nombre+"»?"))return;await tx("readwrite",o=>o.delete(id));await leerArchivos();evento(P(f.pid),"Documento",f.carpeta+": archivo «"+f.nombre+"» eliminado");save();render()}
-function bajarArchivo(id){const f=FILES.find(x=>x.id==id),a=document.createElement("a");a.href=URL.createObjectURL(f.blob);a.download=f.nombre;a.click()}
-const archivos=(pid,c)=>FILES.filter(f=>f.pid==pid&&f.carpeta==c).map(f=>`<div class="arch"><a class="v" onclick="bajarArchivo(${f.id})">${esc(f.nombre)}</a><small class="mu">${f.fecha}</small><button class="s" title="Eliminar" onclick="borrarArchivo(${f.id})">✕</button></div>`).join("");
+async function borrarArchivo(id){const f=lista().find(x=>x.id==id);if(!f||!confirm("¿Eliminar «"+f.nombre+"»?"))return;
+ if(API){await apiPost({accion:"borrar",id:f.id});S.archivos=lista().filter(x=>x.id!=id)}else{await tx("readwrite",o=>o.delete(f.id));await leerArchivos()}
+ evento(P(f.pid),"Documento",f.carpeta+": archivo «"+f.nombre+"» eliminado");save();render()}
+async function bajarArchivo(id){const f=lista().find(x=>x.id==id),a=document.createElement("a");let b=f.blob;
+ if(API){const r=await fetch(API+"?archivo="+encodeURIComponent(f.id)).then(r=>r.json());if(!r.ok){alert("No se encontró el archivo.");return}b=new Blob([Uint8Array.from(atob(r.datos),c=>c.charCodeAt(0))],{type:r.tipo})}
+ a.href=URL.createObjectURL(b);a.download=f.nombre;a.click()}
+const archivos=(pid,c)=>lista().filter(f=>f.pid==pid&&f.carpeta==c).map(f=>`<div class="arch"><a class="v" onclick="bajarArchivo('${f.id}')">${esc(f.nombre)}</a><small class="mu">${f.fecha}</small><button class="s" title="Eliminar" onclick="borrarArchivo('${f.id}')">✕</button></div>`).join("");
 const sube=(pid,c)=>`<label class="sube">Subir archivo<input type="file" hidden onchange="subir(${pid},'${c}',this)"></label>`;
 function carpetaHtml(p){return `<div class="card"><h3>Carpeta · documentos de ingreso (${nDocs(p)}/7)</h3><div class="bar"><i style="width:${nDocs(p)/7*100}%"></i></div><table>${DOCS.map((d,i)=>{const x=p.docs[d],ev=x.ok&&x.vence?estVence(x.vence):"";return `<tr><td>${d}${archivos(p.id,d)}</td><td class="${x.ok?"ok":"er"}">${x.ok?"Recibido":"Falta"}</td><td>${VENCE.includes(i)&&x.ok?`<input type="date" value="${x.vence||""}" onchange="setVence(${p.id},${i},this.value)" title="Vence"> <span class="${clsVence(ev)}">${ev}</span>`:""}</td><td>${sube(p.id,d)}<button class="s" onclick="toggleDoc(${p.id},${i})">${x.ok?"Marcar falta":"Marcar recibido"}</button></td></tr>`}).join("")}</table>
  ${SUB.map(c=>`<h3 style="margin-top:14px">${c}</h3>${archivos(p.id,c)}${sube(p.id,c)}`).join("")}</div>`}
 function carpetas(){if(ARG&&P(ARG))return `<h1>Carpeta de ${esc(P(ARG).nombre)}</h1><p class="sub">${L("carpetas",null,"← Todas las carpetas")} · ${L("ficha",ARG,"Ver ficha")}</p>${carpetaHtml(P(ARG))}`;
- return `<h1>Carpetas</h1><p class="sub">Una carpeta por persona; la acompaña desde que postula.</p><div class="carp">${S.personas.map(p=>`<div class="card" onclick="go('carpetas',${p.id})">${ic("folder")}<br><b>${esc(p.nombre)}</b><br><small class="mu">${p.calidad} · ${nDocs(p)}/7 documentos · ${FILES.filter(f=>f.pid==p.id).length} archivos</small></div>`).join("")}</div>`}
+ return `<h1>Carpetas</h1><p class="sub">Una carpeta por persona; la acompaña desde que postula.</p><div class="carp">${S.personas.map(p=>`<div class="card" onclick="go('carpetas',${p.id})">${ic("folder")}<br><b>${esc(p.nombre)}</b><br><small class="mu">${p.calidad} · ${nDocs(p)}/7 documentos · ${lista().filter(f=>f.pid==p.id).length} archivos</small></div>`).join("")}</div>`}
 
 /* ---------- navegación ---------- */
 const MENU=[["inicio","Inicio","home"],["mapa","Mapa del proceso","map"],["_","Gestión"],["personas","Personas","users"],["seleccion","Selección","funnel"],["onboarding","Onboarding","clip"],["estadisticas","Estadísticas","chart"],["_","Módulos ampliados"],["dotacion","Dotación y vínculos","build"],["carpetas","Carpetas","folder"],["documentos","Documentos y vencimientos","file"],["desempeno","Desempeño y Tramo CDC","award",1],["comunicaciones","Comunicaciones","mail",1],["portal","Portal de postulación","globe",1]];
@@ -205,18 +222,16 @@ function go(v,a){V=v;ARG=a==null?null:a;const h="#/"+v+(ARG!=null?"/"+ARG:"");if
 function fromHash(){const m=location.hash.match(/^#\/(\w+)(?:\/(\d+))?/);V=m&&VIEWS[m[1]]?m[1]:"inicio";ARG=m&&m[2]?+m[2]:null;render()}
 window.addEventListener("popstate",fromHash);
 function render(){
- if(usuario()&&!puede(V)){V=rol().ve[0];ARG=null}
  document.body.classList.toggle("pub",V=="portal");
- document.getElementById("perfiles").innerHTML=PERFILES.map(p=>`<button class="perfil" onclick="entrar('${p[0]}')"><b>${p[0]}</b> · ${ROL[p[1]].n}<small>${ROL[p[1]].d}</small></button>`).join("");
- document.getElementById("quien").textContent=usuario()?usuario()+" · "+rol().n:"";
- document.getElementById("reset").hidden=rol()!=ROL.admin;
+ const sel=document.getElementById("usuario");if(sel.options.length<2)sel.insertAdjacentHTML("beforeend",PERFILES.map(n=>`<option>${n}</option>`).join(""));
+ document.getElementById("quien").textContent=usuario();
+ document.getElementById("reset").hidden=usuario()!="Sebastián";
  document.getElementById("acceso").style.display=V!="portal"&&!usuario()?"grid":"none";
- document.getElementById("nav").innerHTML=`<img class="logo" src="assets/${document.documentElement.dataset.theme=="dark"?"logo-blanco":"logo"}.png" alt="SLEP Del Pino"><div class="nav-h" style="padding-top:0">GDP · Personas</div>`+MENU.filter(m=>m[0]=="_"||puede(m[0])).map(m=>m[0]=="_"?`<div class="nav-h">${m[1]}</div>`:`<button class="nv ${m[0]==V||(V=="ficha"&&m[0]=="personas")?"on":""}" onclick="go('${m[0]}')">${ic(m[2])}<span>${m[1]}</span>${m[3]?'<i class="mk">mock</i>':""}</button>`).join("");
+ document.getElementById("nav").innerHTML=`<img class="logo" src="assets/${document.documentElement.dataset.theme=="dark"?"logo-blanco":"logo"}.png" alt="SLEP Del Pino"><div class="nav-h" style="padding-top:0">GDP · Personas</div>`+MENU.map(m=>m[0]=="_"?`<div class="nav-h">${m[1]}</div>`:`<button class="nv ${m[0]==V||(V=="ficha"&&m[0]=="personas")?"on":""}" onclick="go('${m[0]}')">${ic(m[2])}<span>${m[1]}</span>${m[3]?'<i class="mk">mock</i>':""}</button>`).join("");
  const base=V=="ficha"?"personas":V;let cr=`<a onclick="go('inicio')">Inicio</a>`;
  if(V=="ficha"){cr+=` / <a onclick="go('personas')">Personas</a> / <b>${P(ARG)?esc(P(ARG).nombre):"—"}</b>`}else if(V!="inicio"){cr+=` / <b>${NOMBRE[V]}</b>`}
  document.getElementById("crumb").innerHTML=cr+` &nbsp;<a onclick="history.back()" title="Volver">↩ volver</a>`;
- document.getElementById("app").innerHTML=V=="onboarding"&&rol()==ROL.tarea?misTareas():VIEWS[V]();
- aplicaPermisos();
+ document.getElementById("app").innerHTML=VIEWS[V]();
 }
 function buscar(t){const r=document.getElementById("res");t=t.trim().toLowerCase();if(!t){r.style.display="none";return}
  const it=[];S.personas.forEach(p=>{if((p.nombre+p.rut+p.cargo).toLowerCase().includes(t))it.push(["ficha",p.id,p.nombre,p.cargo+" · "+p.calidad])});
@@ -238,7 +253,7 @@ function inicio(){const dv=vigentes().reduce((a,p)=>a+vencidosDe(p).length,0),tv
  return `<h1>Inicio</h1><p class="sub">Resumen de personas, procesos y lo que necesita atención. Toca cualquier número o nombre para ir al detalle.</p>
  <div class="g4">${kp("var(--azul)","users",vigentes().length,"Personas vinculadas","ver dotación","dotacion")}${kp("var(--verde)","funnel",S.procesos.length,"Procesos de selección",post+" postulaciones activas","seleccion")}${kp("var(--amarillo)","file",dv,"Documentos vencidos o por vencer","ver vencimientos","documentos")}${kp("var(--rojo)","clip",tv,"Tareas de onboarding atrasadas","ver onboarding","onboarding")}</div>
  <div class="grid"><div class="card"><h2>Requiere atención</h2>${at.length?at.slice(0,8).map(x=>`<div class="alert" onclick="go('${x.v}',${x.a})"><span class="dot" style="background:${x.c}"></span><span>${x.t}</span></div>`).join(""):'<span class="mu">Nada pendiente.</span>'}</div>
- <div class="card"><h2>Módulos</h2><table>${MENU.filter(m=>m[0]!="_"&&m[0]!="inicio"&&puede(m[0])).map(m=>`<tr class="fila" onclick="go('${m[0]}')"><td style="width:30px">${ic(m[2])}</td><td><b>${m[1]}</b> ${m[3]?'<span class="tag mock">mockup</span>':""}</td></tr>`).join("")}</table></div></div>`}
+ <div class="card"><h2>Módulos</h2><table>${MENU.filter(m=>m[0]!="_"&&m[0]!="inicio").map(m=>`<tr class="fila" onclick="go('${m[0]}')"><td style="width:30px">${ic(m[2])}</td><td><b>${m[1]}</b> ${m[3]?'<span class="tag mock">mockup</span>':""}</td></tr>`).join("")}</table></div></div>`}
 
 /* ---------- MAPA DEL PROCESO ---------- */
 function mapa(){const enIng=S.ingresos.filter(i=>i.tareas.some(t=>!t.hecha)).length,post=S.procesos.reduce((a,p)=>a+p.post.length,0);
@@ -433,4 +448,5 @@ function portal(){const pasos=["Cargo","Tus datos","Documentos","Revisar y envia
 const VIEWS={portal,inicio,mapa,personas,ficha,carpetas,seleccion,onboarding,estadisticas,dotacion,documentos,desempeno,comunicaciones};
 fromHash();
 abrirDB().then(d=>{DB=d;return leerArchivos()}).then(render).catch(()=>{});
+traer();
 </script></body></html>
