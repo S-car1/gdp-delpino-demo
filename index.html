@@ -167,7 +167,7 @@ const vigentes=()=>S.personas.filter(p=>p.calidad!="Postulante");
 const vencidosDe=p=>DOCS.filter(d=>p.docs[d].ok&&p.docs[d].vence&&["vencido","por vencer"].includes(estVence(p.docs[d].vence)));
 
 /* ---------- guardado en Drive (Apps Script) ---------- */
-const API="";  /* URL de la aplicación web; vacío = solo este navegador */
+const API="https://script.google.com/macros/s/AKfycbzWwUy6dr4zno6E6_5RWgbu4Hh5vhX2hmW2Lcxa4eYXihUhpf-HgW8quEWRkrKnwNcX-g/exec";  /* URL de la aplicación web; vacío = solo este navegador */
 let REV=0,TIMER=null,ENVIANDO=false,PENDIENTE=false,LISTO=false;
 const nube=t=>{const e=document.getElementById("nube");if(e)e.textContent=t};
 const apiPost=o=>fetch(API,{method:"POST",body:JSON.stringify(o)}).then(r=>r.json());
@@ -180,15 +180,22 @@ function programar(){if(!API||!LISTO)return;PENDIENTE=true;nube("Guardando…");
 async function enviar(){if(ENVIANDO||!PENDIENTE)return;ENVIANDO=true;PENDIENTE=false;
  try{const r=await apiPost({accion:"estado",base:REV,estado:S,vistas:vistas(),usuario:usuario()||"Portal"});
   if(r.ok){REV=r.rev;nube("Guardado en Drive ✓")}
-  else if(r.conflicto){REV=r.rev;S=r.estado;guardaLocal();PENDIENTE=false;render();nube("Actualizado desde Drive");alert("Otra persona guardó antes. Se cargó su versión: repite tu último cambio.")}
+  else if(r.conflicto){REV=r.rev;S=limpia(r.estado);guardaLocal();PENDIENTE=false;render();nube("Actualizado desde Drive");alert("Otra persona guardó antes. Se cargó su versión: repite tu último cambio.")}
   else nube("No se pudo guardar en Drive")}
  catch(e){PENDIENTE=true;nube("Sin conexión con Drive")}
  ENVIANDO=false;if(PENDIENTE){clearTimeout(TIMER);TIMER=setTimeout(enviar,5000)}}
 async function traer(){if(!API){nube("Solo en este navegador");return}if(ENVIANDO||PENDIENTE)return;nube("Cargando…");
  try{const r=await fetch(API).then(r=>r.json());LISTO=true;
-  if(r.estado){REV=r.rev;S=r.estado;guardaLocal();render()}else{REV=r.rev;programar()}
+  if(r.estado){REV=r.rev;S=limpia(r.estado);guardaLocal();render()}else{REV=r.rev;programar()}
   nube("Guardado en Drive ✓")}catch(e){nube("Sin conexión con Drive")}}
 window.addEventListener("focus",traer);
+const EXT=["pdf","jpg","jpeg","png","doc","docx","xls","xlsx"];
+/* lo que llega de Drive lo puede haber escrito cualquiera: se le quita todo lo que podría ejecutarse */
+const NUM=["id","pid","horas","et","dia","puntaje","anio"];
+function limpia(v,k){if(Array.isArray(v))return v.map(x=>limpia(x,k));
+ if(v&&typeof v=="object"){const o={};for(const [c,x] of Object.entries(v))o[c]=c=="archivos"?x.map(f=>({id:limpia(String(f.id)),pid:+f.pid||0,carpeta:limpia(String(f.carpeta)),nombre:limpia(String(f.nombre)),fecha:limpia(String(f.fecha))})):limpia(x,c);return o}
+ if(NUM.includes(k))return +v||0;
+ return typeof v=="string"?v.replace(/[<>"'`&\\]/g,"’"):v}
 const base64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=()=>no(r.error);r.readAsDataURL(f)});
 const lista=()=>API?(S.archivos=S.archivos||[]):FILES;
 
@@ -198,7 +205,8 @@ let FILES=[],DB=null;
 const abrirDB=()=>new Promise((ok,no)=>{const q=indexedDB.open("gdp_archivos",1);q.onupgradeneeded=()=>q.result.createObjectStore("f",{keyPath:"id",autoIncrement:true});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const tx=(modo,fn)=>new Promise((ok,no)=>{const t=DB.transaction("f",modo),q=fn(t.objectStore("f"));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)});
 async function leerArchivos(){if(DB)FILES=await tx("readonly",o=>o.getAll())}
-async function guardarArchivo(pid,carpeta,file){if(file.size>5e6){alert("Máximo 5 MB por archivo.");return false}
+async function guardarArchivo(pid,carpeta,file){if(!EXT.includes(file.name.split(".").pop().toLowerCase())){alert("Solo PDF, imágenes, Word o Excel.");return false}
+ if(file.size>5e6){alert("Máximo 5 MB por archivo.");return false}
  if(API){nube("Subiendo archivo…");try{const r=await apiPost({accion:"archivo",persona:P(pid).nombre,carpeta,nombre:file.name,tipo:file.type,datos:await base64(file)});if(!r.ok)throw r.error;lista().push({id:r.id,pid,carpeta,nombre:file.name,fecha:HOY});save();return true}catch(e){nube("No se pudo subir");alert("No se pudo subir el archivo a Drive.");return false}}
  if(!DB){alert("Este navegador no permite guardar archivos.");return false}await tx("readwrite",o=>o.add({pid,carpeta,nombre:file.name,fecha:HOY,blob:file}));await leerArchivos();return true}
 async function subir(pid,carpeta,inp){const f=inp.files[0];inp.value="";if(!f||!await guardarArchivo(pid,carpeta,f))return;const p=P(pid);if(p.docs[carpeta])p.docs[carpeta].ok=1;evento(p,"Documento",carpeta+": archivo «"+f.name+"» subido");save();render()}
