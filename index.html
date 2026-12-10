@@ -233,7 +233,6 @@ function render(){
  document.body.classList.toggle("pub",V=="portal");
  const sel=document.getElementById("usuario");if(sel.options.length<2)sel.insertAdjacentHTML("beforeend",PERFILES.map(n=>`<option>${n}</option>`).join(""));
  document.getElementById("quien").textContent=usuario();
- document.getElementById("reset").hidden=usuario()!="Sebastián";
  document.getElementById("acceso").style.display=V!="portal"&&!usuario()?"grid":"none";
  document.getElementById("nav").innerHTML=`<img class="logo" src="assets/${document.documentElement.dataset.theme=="dark"?"logo-blanco":"logo"}.png" alt="SLEP Del Pino"><div class="nav-h" style="padding-top:0">GDP · Personas</div>`+MENU.map(m=>m[0]=="_"?`<div class="nav-h">${m[1]}</div>`:`<button class="nv ${m[0]==V||(V=="ficha"&&m[0]=="personas")?"on":""}" onclick="go('${m[0]}')">${ic(m[2])}<span>${m[1]}</span>${m[3]?'<i class="mk">mock</i>':""}</button>`).join("");
  const base=V=="ficha"?"personas":V;let cr=`<a onclick="go('inicio')">Inicio</a>`;
