@@ -91,8 +91,8 @@ details{margin-bottom:12px}summary{cursor:pointer;color:var(--brand);font-weight
 .perr{background:#ffe9eb;color:#8a0f1c;border:1px solid #ffc1c8;border-radius:8px;padding:8px 12px;margin-bottom:12px}
 :root[data-theme=dark] .perr{background:#3a1519;color:#ffb3bb;border-color:#6b2730}
 #acceso{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;place-items:center;padding:16px}
-#acceso form{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--brand);border-radius:14px;padding:26px;width:340px;max-width:100%;text-align:center}
-#acceso img{width:170px;margin-bottom:10px}#acceso input{width:100%;margin-bottom:12px;text-align:center}#acceso .p{width:100%}
+#acceso .caja{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--brand);border-radius:14px;padding:26px;width:340px;max-width:100%;text-align:center}
+#acceso img{width:170px;margin-bottom:10px}.perfil{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-bottom:8px;cursor:pointer}.perfil:hover{background:var(--soft);border-color:var(--brand)}.perfil small{display:block;color:var(--muted)}
 .tag.demo-t{background:var(--amarillo);color:var(--tinta)}
 .carp{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.carp .card{cursor:pointer;margin:0}.carp .card:hover{box-shadow:0 4px 14px #0002}.carp svg{width:30px;height:30px;color:var(--amarillo)}
 .arch{display:flex;gap:6px;align-items:center;font-size:12px;margin:2px 0}
@@ -100,10 +100,10 @@ details{margin-bottom:12px}summary{cursor:pointer;color:var(--brand);font-weight
 .cod{font-size:28px;font-weight:900;color:var(--brand);letter-spacing:.06em}
 </style></head><body>
 <div class="shell"><aside id="nav"></aside>
-<div><div class="demo"><b>DEMO</b><span><a class="v" onclick="reset()">Restablecer datos</a> · <a class="v" onclick="salir()">Salir</a></span></div>
+<div><div class="demo"><b>DEMO</b><span><b id="quien"></b> · <a class="v" id="reset" onclick="reset()">Restablecer datos</a> <a class="v" onclick="salir()">Cambiar perfil</a></span></div>
 <div class="top"><div class="crumb" id="crumb"></div><div class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><input id="q" placeholder="Buscar persona, proceso o módulo…" oninput="buscar(this.value)" onblur="setTimeout(()=>document.getElementById('res').style.display='none',200)" autocomplete="off"><div id="res"></div></div><button class="ibtn" onclick="tema()" title="Tema claro/oscuro">◐</button></div>
 <main id="app"></main></div></div>
-<div id="acceso"><form onsubmit="entrar(event)"><img src="assets/logo.png" alt="SLEP Del Pino"><div><span class="tag demo-t">DEMO</span></div><h2 style="margin-top:10px">Gestión de Personas</h2><input id="usuario" placeholder="Usuario" value="Demo" required maxlength="40" autocomplete="off"><button class="p">Ingresar</button><p style="margin:14px 0 0"><a class="v" onclick="go('portal')">Portal de postulación</a></p></form></div>
+<div id="acceso"><div class="caja"><img src="assets/logo.png" alt="SLEP Del Pino"><div><span class="tag demo-t">DEMO</span></div><h2 style="margin-top:10px">Gestión de Personas</h2><p class="mu">Elige tu perfil</p><div id="perfiles"></div><p style="margin:14px 0 0"><a class="v" onclick="go('portal')">Portal de postulación</a></p></div></div>
 <script>
 const IC={folder:'<path d="M3 6h6l2 2h10v11H3z"/>',home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.2 4.5 2 4.5 4.8"/>',funnel:'<path d="M3 4h18l-7 8.5V20l-4-2v-5.5z"/>',clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',build:'<path d="M4 21V5l8-2v18M12 9h8v12M4 21h16M7 9h2M7 13h2M7 17h2M15 13h2M15 17h2"/>',file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',award:'<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-3 5 3-1.5-7.5"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',map:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6 8.2l4.5 7.6M18 8.2l-4.5 7.6"/>',alert:'<path d="M12 3 2 20h20zM12 10v4M12 17.5v.1"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',dl:'<path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24">${IC[n]}</svg>`;
@@ -150,9 +150,25 @@ const nDocs=p=>Object.values(p.docs).filter(d=>d.ok).length;
 const faltan=p=>DOCS.filter(d=>!p.docs[d].ok);
 const estVence=v=>!v?"":(dif(v,HOY)<0?"vencido":dif(v,HOY)<=30?"por vencer":"vigente");
 const clsVence=e=>e=="vencido"?"er":e=="por vencer"?"wa":"ok";
-const usuario=()=>{try{return sessionStorage.getItem("gdp_user")||""}catch(e){return ""}};
+const PERFILES=[["Osvaldo","jefatura"],["Andrés","gdp"],["Sebastián","admin"],["Claudia","gdp"],["Yanara","tarea"]];
+const ROL={admin:{n:"Administrador",d:"Todo, y restablecer la demo"},gdp:{n:"GDP",d:"Gestiona personas, selección e ingresos"},
+ jefatura:{n:"Jefatura",d:"Consulta, agrega notas y evaluaciones",ve:["inicio","mapa","personas","ficha","carpetas","seleccion","onboarding","estadisticas","dotacion","documentos","desempeno"],hace:["addEv","addEval","toggleTarea"],tareas:"Jefatura"},
+ tarea:{n:"Responsable TI",d:"Solo sus tareas de ingreso",ve:["onboarding","mapa"],hace:["toggleTarea"],tareas:"TI"}};
+const usuario=()=>{try{const u=sessionStorage.getItem("gdp_user");return PERFILES.some(p=>p[0]==u)?u:""}catch(e){return ""}};
+const rol=()=>ROL[(PERFILES.find(p=>p[0]==usuario())||["","admin"])[1]];
+const puede=v=>v=="portal"||!rol().ve||rol().ve.includes(v);
 const evento=(p,tipo,desc)=>p.ev.unshift([HOY,tipo,desc,usuario()||"Demo"]);
-function entrar(e){e.preventDefault();try{sessionStorage.setItem("gdp_user",document.getElementById("usuario").value.trim()||"Demo")}catch(x){}go("inicio")}
+function entrar(u){try{sessionStorage.setItem("gdp_user",u)}catch(x){}go(PERFILES.find(p=>p[0]==u)[1]=="tarea"?"onboarding":"inicio")}
+const EDITA=/\b(guardaVinculo|toggleDoc|setVence|subir|borrarArchivo|nuevaPersona|nuevoProceso|mover|contratar|addPost|asignaForm|nuevaPlantilla|addTarea|quitaTarea|setTramo|leerCsv|aplicaImp|enviaSim|toggleTarea|addEv|addEval)\((\d*),?(\d*)/;
+/* quita de la pantalla lo que el perfil no puede hacer (solo es la interfaz: en una demo no hay seguridad real) */
+function aplicaPermisos(){const R=rol();if(!R.hace||V=="portal")return;
+ document.querySelectorAll("#app [onclick],#app [onchange],#app [onsubmit]").forEach(el=>{const m=["onclick","onchange","onsubmit"].map(a=>el.getAttribute(a)||"").join(";").match(EDITA);if(!m)return;
+  if(m[1]=="toggleTarea"){const ing=S.ingresos.find(i=>i.pid==+m[2]);if(!ing||ing.tareas[+m[3]].rol!=R.tareas)el.disabled=true;return}
+  if(R.hace.includes(m[1]))return;
+  if(el.tagName=="FORM")(el.closest("details")||el).remove();else if(el.type=="file")el.closest("label").remove();else if(el.tagName=="BUTTON")el.remove();else el.disabled=true});
+ document.querySelectorAll("#app [id^=v-],#app [onclick*=plantillaCsv]").forEach(el=>el.disabled=true)}
+function misTareas(){const R=rol(),l=S.ingresos.flatMap(i=>i.tareas.map((t,k)=>({i,t,k}))).filter(x=>x.t.rol==R.tareas);
+ return `<h1>Mis tareas</h1><p class="sub">Tareas de ingreso asignadas a ${R.tareas}.</p><div class="card">${l.length?`<table>${l.map(x=>`<tr><td style="width:28px"><input type="checkbox" ${x.t.hecha?"checked":""} onchange="toggleTarea(${x.i.pid},${x.k})"></td><td>${esc(x.t.n)}<br><small class="mu">${esc(P(x.i.pid).nombre)}</small></td><td class="mu">${x.t.hecha?"hecha "+x.t.hecha:"vence "+x.t.vence}</td></tr>`).join("")}</table>`:'<span class="mu">No tienes tareas pendientes. Aparecen cuando GDP contrata a alguien o asigna una plantilla.</span>'}</div>`}
 function salir(){try{sessionStorage.removeItem("gdp_user")}catch(x){}go("inicio")}
 const opt=(arr,sel,f)=>arr.map(x=>{const v=f?f(x)[0]:x,l=f?f(x)[1]:x;return `<option value="${esc(v)}" ${v==sel?"selected":""}>${esc(l)}</option>`}).join("");
 const estOpts=sel=>opt(S.estab,sel,e=>[e.rbd,e.nombre]);
@@ -183,19 +199,24 @@ function carpetas(){if(ARG&&P(ARG))return `<h1>Carpeta de ${esc(P(ARG).nombre)}<
  return `<h1>Carpetas</h1><p class="sub">Una carpeta por persona; la acompaña desde que postula.</p><div class="carp">${S.personas.map(p=>`<div class="card" onclick="go('carpetas',${p.id})">${ic("folder")}<br><b>${esc(p.nombre)}</b><br><small class="mu">${p.calidad} · ${nDocs(p)}/7 documentos · ${FILES.filter(f=>f.pid==p.id).length} archivos</small></div>`).join("")}</div>`}
 
 /* ---------- navegación ---------- */
-const MENU=[["inicio","Inicio","home"],["mapa","Mapa del proceso","map"],["_","Gestión"],["personas","Personas","users"],["seleccion","Selección","funnel"],["onboarding","Onboarding","clip"],["estadisticas","Estadísticas","chart"],["_","Módulos ampliados"],["dotacion","Dotación y vínculos","build"],["carpetas","Carpetas","folder"],["documentos","Documentos y vencimientos","file"],["desempeno","Desempeño y Tramo CDC","award"],["comunicaciones","Comunicaciones","mail"],["portal","Portal de postulación","globe"]];
+const MENU=[["inicio","Inicio","home"],["mapa","Mapa del proceso","map"],["_","Gestión"],["personas","Personas","users"],["seleccion","Selección","funnel"],["onboarding","Onboarding","clip"],["estadisticas","Estadísticas","chart"],["_","Módulos ampliados"],["dotacion","Dotación y vínculos","build"],["carpetas","Carpetas","folder"],["documentos","Documentos y vencimientos","file"],["desempeno","Desempeño y Tramo CDC","award",1],["comunicaciones","Comunicaciones","mail",1],["portal","Portal de postulación","globe",1]];
 const NOMBRE=Object.fromEntries(MENU.filter(m=>m[0]!="_").map(m=>[m[0],m[1]]));
 function go(v,a){V=v;ARG=a==null?null:a;const h="#/"+v+(ARG!=null?"/"+ARG:"");if(location.hash!=h)history.pushState(null,"",h);render();window.scrollTo(0,0)}
 function fromHash(){const m=location.hash.match(/^#\/(\w+)(?:\/(\d+))?/);V=m&&VIEWS[m[1]]?m[1]:"inicio";ARG=m&&m[2]?+m[2]:null;render()}
 window.addEventListener("popstate",fromHash);
 function render(){
+ if(usuario()&&!puede(V)){V=rol().ve[0];ARG=null}
  document.body.classList.toggle("pub",V=="portal");
+ document.getElementById("perfiles").innerHTML=PERFILES.map(p=>`<button class="perfil" onclick="entrar('${p[0]}')"><b>${p[0]}</b> · ${ROL[p[1]].n}<small>${ROL[p[1]].d}</small></button>`).join("");
+ document.getElementById("quien").textContent=usuario()?usuario()+" · "+rol().n:"";
+ document.getElementById("reset").hidden=rol()!=ROL.admin;
  document.getElementById("acceso").style.display=V!="portal"&&!usuario()?"grid":"none";
- document.getElementById("nav").innerHTML=`<img class="logo" src="assets/${document.documentElement.dataset.theme=="dark"?"logo-blanco":"logo"}.png" alt="SLEP Del Pino"><div class="nav-h" style="padding-top:0">GDP · Personas</div>`+MENU.map(m=>m[0]=="_"?`<div class="nav-h">${m[1]}</div>`:`<button class="nv ${m[0]==V||(V=="ficha"&&m[0]=="personas")?"on":""}" onclick="go('${m[0]}')">${ic(m[2])}<span>${m[1]}</span>${m[3]?'<i class="mk">mock</i>':""}</button>`).join("");
+ document.getElementById("nav").innerHTML=`<img class="logo" src="assets/${document.documentElement.dataset.theme=="dark"?"logo-blanco":"logo"}.png" alt="SLEP Del Pino"><div class="nav-h" style="padding-top:0">GDP · Personas</div>`+MENU.filter(m=>m[0]=="_"||puede(m[0])).map(m=>m[0]=="_"?`<div class="nav-h">${m[1]}</div>`:`<button class="nv ${m[0]==V||(V=="ficha"&&m[0]=="personas")?"on":""}" onclick="go('${m[0]}')">${ic(m[2])}<span>${m[1]}</span>${m[3]?'<i class="mk">mock</i>':""}</button>`).join("");
  const base=V=="ficha"?"personas":V;let cr=`<a onclick="go('inicio')">Inicio</a>`;
  if(V=="ficha"){cr+=` / <a onclick="go('personas')">Personas</a> / <b>${P(ARG)?esc(P(ARG).nombre):"—"}</b>`}else if(V!="inicio"){cr+=` / <b>${NOMBRE[V]}</b>`}
  document.getElementById("crumb").innerHTML=cr+` &nbsp;<a onclick="history.back()" title="Volver">↩ volver</a>`;
- document.getElementById("app").innerHTML=VIEWS[V]();
+ document.getElementById("app").innerHTML=V=="onboarding"&&rol()==ROL.tarea?misTareas():VIEWS[V]();
+ aplicaPermisos();
 }
 function buscar(t){const r=document.getElementById("res");t=t.trim().toLowerCase();if(!t){r.style.display="none";return}
  const it=[];S.personas.forEach(p=>{if((p.nombre+p.rut+p.cargo).toLowerCase().includes(t))it.push(["ficha",p.id,p.nombre,p.cargo+" · "+p.calidad])});
@@ -217,7 +238,7 @@ function inicio(){const dv=vigentes().reduce((a,p)=>a+vencidosDe(p).length,0),tv
  return `<h1>Inicio</h1><p class="sub">Resumen de personas, procesos y lo que necesita atención. Toca cualquier número o nombre para ir al detalle.</p>
  <div class="g4">${kp("var(--azul)","users",vigentes().length,"Personas vinculadas","ver dotación","dotacion")}${kp("var(--verde)","funnel",S.procesos.length,"Procesos de selección",post+" postulaciones activas","seleccion")}${kp("var(--amarillo)","file",dv,"Documentos vencidos o por vencer","ver vencimientos","documentos")}${kp("var(--rojo)","clip",tv,"Tareas de onboarding atrasadas","ver onboarding","onboarding")}</div>
  <div class="grid"><div class="card"><h2>Requiere atención</h2>${at.length?at.slice(0,8).map(x=>`<div class="alert" onclick="go('${x.v}',${x.a})"><span class="dot" style="background:${x.c}"></span><span>${x.t}</span></div>`).join(""):'<span class="mu">Nada pendiente.</span>'}</div>
- <div class="card"><h2>Módulos</h2><table>${MENU.filter(m=>m[0]!="_"&&m[0]!="inicio").map(m=>`<tr class="fila" onclick="go('${m[0]}')"><td style="width:30px">${ic(m[2])}</td><td><b>${m[1]}</b> ${m[3]?'<span class="tag mock">mockup</span>':""}</td></tr>`).join("")}</table></div></div>`}
+ <div class="card"><h2>Módulos</h2><table>${MENU.filter(m=>m[0]!="_"&&m[0]!="inicio"&&puede(m[0])).map(m=>`<tr class="fila" onclick="go('${m[0]}')"><td style="width:30px">${ic(m[2])}</td><td><b>${m[1]}</b> ${m[3]?'<span class="tag mock">mockup</span>':""}</td></tr>`).join("")}</table></div></div>`}
 
 /* ---------- MAPA DEL PROCESO ---------- */
 function mapa(){const enIng=S.ingresos.filter(i=>i.tareas.some(t=>!t.hecha)).length,post=S.procesos.reduce((a,p)=>a+p.post.length,0);
@@ -235,8 +256,8 @@ function mapa(){const enIng=S.ingresos.filter(i=>i.tareas.some(t=>!t.hecha)).len
  ${nd("var(--verde)","go('personas')","Persona activa",vigentes().length,"con ficha 360","—")}</div></div>
  <div class="card lane"><h3>3 · Vida laboral</h3><div class="flow">
  ${nd("var(--amarillo)","go('documentos')","Vencimientos",vigentes().reduce((a,p)=>a+vencidosDe(p).length,0),"por atender","GDP")}
- ${nd("var(--amarillo)","go('desempeno')","Desempeño y Tramo CDC",S.personas.reduce((a,p)=>a+p.eval.length,0),"evaluaciones","Jefatura / GDP")}
- ${nd("var(--amarillo)","go('comunicaciones')","Comunicaciones",S.ev_com.length,"envíos","GDP")}
+ ${nd("var(--amarillo)","go('desempeno')","Desempeño y Tramo CDC",S.personas.reduce((a,p)=>a+p.eval.length,0),"evaluaciones <span class=\"tag mock\">mockup</span>","Jefatura / GDP")}
+ ${nd("var(--amarillo)","go('comunicaciones')","Comunicaciones",S.ev_com.length,"envíos <span class=\"tag mock\">mockup</span>","GDP")}
  ${nd("var(--amarillo)","go('dotacion')","Término de vínculo","—","vínculos cerrados","GDP")}</div></div>
  <div class="card"><h2>Etapas según el tipo de proceso</h2><p class="mu" style="margin-top:0">Los números son postulantes hoy en cada etapa.</p>
  ${Object.keys(ETAPAS).map(t=>`<h3>${TIPON[t]}</h3><div class="chain">${ETAPAS[t].map((e,k)=>{const n=S.procesos.filter(p=>p.tipo==t).reduce((a,p)=>a+p.post.filter(x=>x.et==k).length,0);return `${k?'<span class="a">→</span>':""}<span class="chip" onclick="go('seleccion')">${e} <b>${n||""}</b></span>`}).join("")}</div>`).join("")}</div>
@@ -361,7 +382,7 @@ function documentos(){const filas=[];S.personas.forEach(p=>DOCS.forEach(d=>{cons
  <div class="card"><h2>Documentación pendiente</h2><table><tr><th>Persona</th><th>Faltan</th></tr>${falta.map(p=>`<tr class="fila" onclick="go('ficha',${p.id})"><td>${LP(p.id)} ${TAG(p.calidad)}</td><td class="er">${faltan(p).join(", ")}</td></tr>`).join("")}</table></div>`}
 
 /* ---------- DESEMPEÑO (mockup) ---------- */
-function desempeno(){return `<h1>Desempeño y Tramo de Carrera Docente</h1><p class="sub">Evaluaciones y tramo por persona.</p><div class="card">
+function desempeno(){return `<h1>Desempeño y Tramo de Carrera Docente <span class="tag mock">mockup</span></h1><p class="sub">Evaluaciones y tramo por persona.</p><div class="card">
  <table><tr><th>Persona</th><th>Cargo</th><th>Tramo CDC</th><th>Última evaluación</th><th></th></tr>${vigentes().map(p=>{const e=p.eval[p.eval.length-1];return `<tr><td>${LP(p.id)}</td><td>${esc(p.cargo)}</td><td><select onchange="setTramo(${p.id},this.value)"><option value="">—</option>${opt(TRAMOS,p.tramo)}</select></td><td>${e?`${e.anio}: ${e.puntaje} (${esc(e.nivel)})`:'<span class="mu">sin registro</span>'}</td><td><details><summary>＋ evaluación</summary><form class="frm" onsubmit="addEval(event,${p.id})"><input name="a" type="number" value="${HOY.slice(0,4)}" style="width:80px"><input name="pt" type="number" step="0.1" placeholder="Puntaje" style="width:84px" required><input name="n" placeholder="Nivel" required style="width:110px"><button class="s">Guardar</button></form></details></td></tr>`}).join("")}</table></div>`}
 function setTramo(id,v){const p=P(id);p.tramo=v;evento(p,"Desempeño","Tramo CDC: "+(v||"sin tramo"));save()}
 function addEval(e,id){e.preventDefault();const f=e.target,p=P(id);p.eval.push({anio:+f.a.value,puntaje:+f.pt.value,nivel:f.n.value});evento(p,"Desempeño",`Evaluación ${f.a.value}: ${f.pt.value} (${f.n.value})`);save();render()}
@@ -371,7 +392,7 @@ const GRUPOS={todos:["Toda la dotación",p=>p.calidad!="Postulante"],falt:["Con 
 let CF={g:"falt",t:"Hola {nombre}, para completar tu ficha como {cargo} nos faltan estos documentos: {docs_faltantes}. Por favor envíalos a GDP."};
 const vars=(t,p)=>t.replace(/\{nombre\}/g,p.nombre).replace(/\{cargo\}/g,p.cargo||"—").replace(/\{docs_faltantes\}/g,faltan(p).join(", ")||"ninguno");
 function comunicaciones(){const dest=S.personas.filter(GRUPOS[CF.g][1]);
- return `<h1>Comunicaciones</h1><p class="sub">Mensajes por grupo de personas.</p><div class="card">
+ return `<h1>Comunicaciones <span class="tag mock">mockup</span></h1><p class="sub">Mensajes por grupo de personas.</p><div class="card">
  <div class="frm" style="margin:0 0 8px"><select onchange="CF.g=this.value;render()">${opt(Object.keys(GRUPOS),CF.g,k=>[k,GRUPOS[k][0]])}</select><span class="mu">${dest.length} destinatarios: ${dest.slice(0,6).map(p=>LP(p.id)).join(", ")}${dest.length>6?"…":""}</span></div>
  <textarea rows="4" style="width:100%" oninput="CF.t=this.value;const d=S.personas.filter(GRUPOS[CF.g][1]);document.getElementById('prev').textContent=d[0]?vars(CF.t,d[0]):''">${esc(CF.t)}</textarea><small class="mu">Variables: {nombre} {cargo} {docs_faltantes}</small>
  <h3 style="margin-top:12px">Vista previa (primer destinatario)</h3><div class="prev" id="prev">${dest[0]?esc(vars(CF.t,dest[0])):"Sin destinatarios en este grupo."}</div>
@@ -399,7 +420,7 @@ evento(p,"Postulación","Postuló por el portal a "+pr.cod+" ("+Object.keys(PF.f
  pr.post.push({pid:p.id,et:0,desde:HOY,fuente:"Portal"});save();PF.cod="POST-"+String(Math.floor(1000+Math.random()*9000));PF.paso=4;PF.msg="";render()}
 function pfNuevo(){PF={paso:0,proc:null,d:{nombre:"",rut:"",email:"",tel:""},f:{},msg:"",cod:""};render()}
 function portal(){const pasos=["Cargo","Tus datos","Documentos","Revisar y enviar"],pr=S.procesos[PF.proc];
- const head=`<div class="pbar"><b>DEMO</b><a onclick="pfNuevo();go('inicio')">← Plataforma interna</a></div><div class="phead"><img src="assets/${document.documentElement.dataset.theme=="dark"?"logo-blanco":"logo"}.png" alt="SLEP Del Pino"><div><h1 style="margin:0">Trabaja con nosotros</h1><span class="mu">Servicio Local de Educación Pública Del Pino</span></div></div>`;
+ const head=`<div class="pbar"><b>DEMO</b><a onclick="pfNuevo();go('inicio')">← Plataforma interna</a></div><div class="phead"><img src="assets/${document.documentElement.dataset.theme=="dark"?"logo-blanco":"logo"}.png" alt="SLEP Del Pino"><div><h1 style="margin:0">Trabaja con nosotros <span class="tag mock">mockup</span></h1><span class="mu">Servicio Local de Educación Pública Del Pino</span></div></div>`;
  const st=PF.paso<4?`<div class="pstep">${pasos.map((n,i)=>`<span class="${i<PF.paso?"ok":i==PF.paso?"now":""}">${i+1}. ${n}</span>`).join("")}</div>`:"";
  const err=PF.msg?`<div class="perr">${esc(PF.msg)}</div>`:"";let b="";
  if(PF.paso==0)b=`<h2>Cargos abiertos</h2>${S.procesos.length?S.procesos.map((x,i)=>`<div class="card"><h2>${esc(x.cargo)}</h2><span class="tag">${TIPON[x.tipo]}</span> <span class="mu">${esc(EST(x.rbd))}</span><div class="frm"><button class="p" onclick="pfElegir(${i})">Postular</button></div></div>`).join(""):'<div class="card mu">No hay cargos abiertos por ahora.</div>'}<small class="mu">Los cargos que ves aquí son los procesos abiertos en Selección.</small>`;
