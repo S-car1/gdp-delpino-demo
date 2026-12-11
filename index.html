@@ -151,7 +151,7 @@ const nDocs=p=>Object.values(p.docs).filter(d=>d.ok).length;
 const faltan=p=>DOCS.filter(d=>!p.docs[d].ok);
 const estVence=v=>!v?"":(dif(v,HOY)<0?"vencido":dif(v,HOY)<=30?"por vencer":"vigente");
 const clsVence=e=>e=="vencido"?"er":e=="por vencer"?"wa":"ok";
-const PERFILES=["Osvaldo","Andrés","Sebastián","Claudia","Yanara"];
+const PERFILES=["Osvaldo","Andrés","Claudia","Yanara","Sebastián"];
 const usuario=()=>{try{const u=sessionStorage.getItem("gdp_user");return PERFILES.includes(u)?u:""}catch(e){return ""}};
 const evento=(p,tipo,desc)=>p.ev.unshift([HOY,tipo,desc,usuario()||"Demo"]);
 function entrar(e){e.preventDefault();try{sessionStorage.setItem("gdp_user",document.getElementById("usuario").value)}catch(x){}go("inicio");traer()}
